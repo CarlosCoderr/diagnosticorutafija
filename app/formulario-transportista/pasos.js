@@ -1,5 +1,5 @@
 'use client';
-import { Texto, Area, Lista, Opciones, Casilla } from './campos';
+import { Texto, Area, Lista, Opciones, Casilla } from '../formulario-comun/campos';
 import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
 
 export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {

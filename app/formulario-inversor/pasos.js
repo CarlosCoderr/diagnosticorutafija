@@ -1,6 +1,6 @@
 'use client';
-import { Texto, Opciones } from '../formulario/campos';
-import { Contacto as ContactoTransportista, Palabras } from '../formulario/pasos';
+import { Texto, Opciones } from '../formulario-comun/campos';
+import { Contacto as ContactoTransportista, Palabras } from '../formulario-transportista/pasos';
 import { SITUACION, CONOCE, PLAZO, CARGAS, UNIDADES, PAGO, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
 
 function Contacto(props) {

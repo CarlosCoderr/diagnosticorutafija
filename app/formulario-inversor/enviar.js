@@ -1,6 +1,6 @@
 import { NS, SITUACION, CONOCE, PLAZO, CARGAS, UNIDADES, PAGO, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
-import { num, normalizarWhatsapp } from '../formulario/validar';
-import { ENDPOINT, waLink } from '../formulario/enviar';
+import { num, normalizarWhatsapp } from '../formulario-transportista/validar';
+import { ENDPOINT, waLink } from '../formulario-transportista/enviar';
 
 export { ENDPOINT, waLink };
 

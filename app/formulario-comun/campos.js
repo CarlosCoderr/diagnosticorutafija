@@ -1,5 +1,5 @@
 'use client';
-import { NS } from './datos';
+const NS = 'ns'; // valor interno de «No sé»; es el mismo que exportan los datos de cada formulario
 
 /* Íconos dibujados en un solo trazo (24x24) */
 export const CHECK = 'M5 12.5l4.5 4.5L19 7.5';

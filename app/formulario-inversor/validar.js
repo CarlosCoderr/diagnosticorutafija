@@ -1,5 +1,5 @@
 import { NS, PREGUNTAS } from './datos';
-import { num, validarPaso as validarBase } from '../formulario/validar';
+import { num, validarPaso as validarBase } from '../formulario-transportista/validar';
 
 const soles = (n) => `S/ ${Number(n).toLocaleString('es-PE')}`;
 const enRango = (v, max) => { const n = num(v); return n >= 0 && n <= max; };

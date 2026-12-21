@@ -1,5 +1,5 @@
 'use client';
-import Formulario from '../formulario/Formulario';
+import Formulario from '../formulario-comun/Formulario';
 import { PASOS, STORAGE_KEY, estadoInicial } from './datos';
 import { validarPaso } from './validar';
 import { COMPONENTES } from './pasos';
