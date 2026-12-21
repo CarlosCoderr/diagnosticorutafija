@@ -27,6 +27,7 @@ La política de seguridad de la web (`app/layout.js` y `public/_headers`) ya aut
 
 ## Qué hace la hoja
 
+- **Dos formularios, dos pestañas:** las respuestas del transportista caen en «Respuestas» y las del inversor en «Respuestas inversor». Cada una se crea sola con su propio orden de columnas. Para probar, ejecuta `probarEnvio` (transportista) y `probarEnvioInversor` (inversor).
 - Crea sola la pestaña «Respuestas» con encabezados azul noche, primera fila y dos primeras columnas fijas.
 - Agrega al final dos columnas de trabajo para Miguel: **estado** (Nuevo, Contactado, Reunión agendada, Reunión hecha, Cobrado, Descartado) y **notas_miguel**.
 - Los números (`servicios_mes`, `km`, `tarifa_sin_igv`, `cuota_mensual`, `cree_que_le_queda`) llegan como número; si el cliente puso «No sé», llega como texto.

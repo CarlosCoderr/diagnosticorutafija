@@ -1,13 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './formulario.css';
-import { PASOS, STORAGE_KEY, estadoInicial } from './datos';
-import { validarPaso } from './validar';
-import { COMPONENTES } from './pasos';
-import { enviar, ENDPOINT, textoResumen, waLink, mensajeAviso, mensajeFacturas } from './enviar';
 import { Icono, CHECK, ALERTA, INFO, RELOJ, DISCO, PREGUNTA, FLECHA_DER, FLECHA_IZQ } from './campos';
 
-const TOTAL = PASOS.length; // pasos 1 a 6; 0 = bienvenida; TOTAL + 1 = gracias
 const LOGO = '/ruta-fija-logo.png?v=4';
 
 // Actualiza una ruta tipo 'contacto.nombre' sin mutar el estado
@@ -16,9 +11,9 @@ function setIn(obj, ruta, valor) {
   return { ...obj, [k]: resto.length ? setIn(obj[k], resto.join('.'), valor) : valor };
 }
 
-function primerPasoInvalido(d) {
-  for (let i = 0; i < TOTAL; i++) {
-    const e = validarPaso(PASOS[i].id, d);
+function primerPasoInvalido(cfg, d) {
+  for (let i = 0; i < cfg.pasos.length; i++) {
+    const e = cfg.validarPaso(cfg.pasos[i].id, d);
     if (Object.keys(e).length) return { paso: i + 1, errores: e };
   }
   return null;
@@ -43,7 +38,11 @@ function Pie() {
   );
 }
 
-export default function Formulario() {
+/* Formulario por pasos. Sirve para el del transportista y el del inversor: cada uno le pasa su «cfg»
+   (pasos, preguntas, validación, envío y textos). 0 = bienvenida, 1..TOTAL = pasos, TOTAL + 1 = gracias. */
+export default function Formulario({ cfg }) {
+  const { pasos: PASOS, storageKey: STORAGE_KEY, estadoInicial, validarPaso, componentes: COMPONENTES, enviar, endpoint: ENDPOINT, textoResumen, waLink, mensajeAviso, hero, extra } = cfg;
+  const TOTAL = PASOS.length;
   const [d, setD] = useState(estadoInicial);
   const [cargado, setCargado] = useState(false);
   const [err, setErr] = useState({});
@@ -123,7 +122,7 @@ export default function Formulario() {
   const mostrarErrores = (e) => { setErr(e); enfocarPrimerError(); };
 
   const enviarTodo = async () => {
-    const malo = primerPasoInvalido(d);
+    const malo = primerPasoInvalido(cfg, d);
     if (malo) {
       irA(malo.paso);
       setTimeout(() => mostrarErrores(malo.errores), 80);
@@ -179,10 +178,10 @@ export default function Formulario() {
       <div className="fm">
         <main className="fm-hero">
           <img className="fm-hero-logo" src={LOGO} alt="Ruta Fija de Miguel Chinchay" width="489" height="170" />
-          <h1 ref={titulo} tabIndex={-1}>Cuéntame cómo opera <em>tu camión</em></h1>
+          <h1 ref={titulo} tabIndex={-1}>{hero.antes} <em>{hero.destacado}</em></h1>
           <p className="fm-hero-texto">Llego a la reunión con lo básico ya leído y aprovechamos la hora completa para decidir, no para pedir datos.</p>
           <ul className="fm-hero-lista">
-            <li><span className="fm-hero-icono"><Icono d={RELOJ} /></span><span><b>Unos 5 minutos.</b> Son 6 pasos cortos.</span></li>
+            <li><span className="fm-hero-icono"><Icono d={RELOJ} /></span><span><b>Unos 5 minutos.</b> Son {TOTAL} pasos cortos.</span></li>
             <li><span className="fm-hero-icono"><Icono d={DISCO} /></span><span><b>Se guarda solo.</b> Puedes parar y seguir después.</span></li>
             <li><span className="fm-hero-icono"><Icono d={PREGUNTA} /></span><span><b>«No sé» también vale.</b> Lo vemos juntos en la reunión.</span></li>
           </ul>
@@ -214,7 +213,7 @@ export default function Formulario() {
             {local ? (
               <p>Tus respuestas quedaron guardadas solo en este celular. Toca el botón para mandárselas a Miguel por WhatsApp; así se prepara para tu reunión.</p>
             ) : (
-              <p>Recibí tu formulario. Voy a revisar tus números antes de la reunión y te escribo por WhatsApp para confirmar el día y la hora.</p>
+              <p>Recibí tu formulario. Voy a revisar tus respuestas antes de la reunión para que aprovechemos la hora completa.</p>
             )}
             <a className="fm-btn fm-btn-grande" href={waLink(textoAviso)} target="_blank" rel="noopener noreferrer">
               {local ? 'Enviar mis respuestas a Miguel' : 'Avisar a Miguel'}
@@ -223,9 +222,9 @@ export default function Formulario() {
 
             <div className="fm-facturas">
               <h2>Mientras tanto, si puedes</h2>
-              <p>Mándame por WhatsApp una foto de tus facturas o estado de cuenta del último mes (combustible, cuota, mantenimiento). Es opcional, pero ahorra tiempo en la reunión.</p>
-              <a className="fm-btn fm-btn-sec" href={waLink(mensajeFacturas(d))} target="_blank" rel="noopener noreferrer">
-                Enviar mis facturas
+              <p>{extra.texto}</p>
+              <a className="fm-btn fm-btn-sec" href={waLink(extra.mensaje(d))} target="_blank" rel="noopener noreferrer">
+                {extra.boton}
                 <Icono d={FLECHA_DER} />
               </a>
             </div>
@@ -233,9 +232,9 @@ export default function Formulario() {
             <div className="fm-siguiente">
               <h2>Qué sigue</h2>
               <ol>
-                <li><span className="fm-num">1</span> Reviso tus números y preparo tu reunión.</li>
-                <li><span className="fm-num">2</span> Te escribo para confirmar el día y la hora.</li>
-                <li><span className="fm-num">3</span> Nos vemos 1 hora por Meet y calculamos todo en vivo.</li>
+                <li><span className="fm-num">1</span> Reviso tus respuestas y preparo tu reunión.</li>
+                <li><span className="fm-num">2</span> Nos vemos por Meet el día y la hora que separaste.</li>
+                <li><span className="fm-num">3</span> Calculamos todo en vivo y sales con tu plan de 30 días.</li>
               </ol>
             </div>
             <div className="fm-acciones-finales">

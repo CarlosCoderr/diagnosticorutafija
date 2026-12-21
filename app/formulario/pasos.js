@@ -2,13 +2,13 @@
 import { Texto, Area, Lista, Opciones, Casilla } from './campos';
 import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
 
-function Contacto({ d, set, err }) {
+export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {
   const c = d.contacto;
   return (
     <>
       <Texto req filtro="letras" ruta="contacto.nombre" valor={c.nombre} set={set} err={err} label="Nombre completo" ayuda="Solo letras." auto="name" />
       <Texto req filtro="whatsapp" ruta="contacto.whatsapp" valor={c.whatsapp} set={set} err={err} label="Tu WhatsApp" ayuda="9 números, sin espacios ni signos. Ejemplo: 987654321" tipo="tel" modo="numeric" auto="tel-national" maxLength={9} placeholder="987654321" />
-      <Lista req ruta="contacto.zona" valor={c.zona} set={set} err={err} label="¿Dónde operas?" opciones={ZONAS} />
+      <Lista req ruta="contacto.zona" valor={c.zona} set={set} err={err} label={zonaLabel} opciones={ZONAS} />
       {c.zona === OTRA_PROVINCIA && (
         <Texto req filtro="letras" ruta="contacto.zonaOtra" valor={c.zonaOtra} set={set} err={err} label="¿En qué provincia?" />
       )}
@@ -71,7 +71,7 @@ function Empresa({ d, set, err }) {
   );
 }
 
-function Palabras({ d, set, err }) {
+export function Palabras({ d, set, err }) {
   const p = d.palabras;
   return (
     <>

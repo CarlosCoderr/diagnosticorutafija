@@ -1,4 +1,4 @@
-import Formulario from './Formulario';
+import FormularioTransportista from './transportista';
 
 export const metadata = {
   title: 'Formulario del Diagnóstico Ruta Fija',
@@ -7,5 +7,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <Formulario />;
+  return <FormularioTransportista />;
 }
