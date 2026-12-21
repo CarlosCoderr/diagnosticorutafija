@@ -120,7 +120,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 
 - **H2:** Así se hace (sin quitarte semanas)
   1. **Haz clic en el botón «Quiero mi diagnóstico».** Te lleva directo a WhatsApp y separas tu cupo.
-  2. **Llenas un formulario corto** (15–20 min). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.
+  2. **Llenas un formulario corto** (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.
   3. **Nos vemos 1 hora por Meet.** Ya revisé tu caso antes y calculamos en vivo.
   4. **Te llevas tu hoja y tu informe de 2 páginas** listos para ejecutar.
 - **Tip:** ten a la mano facturas, guías o estados de cuenta del último mes.
@@ -135,7 +135,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 - **H2:** Diagnóstico Ruta Fija — S/ 300 *(pago único)*
 - Una revisión técnica de tu operación para dejar de cotizar a ciegas.
 - Incluye:
-  - **Lectura previa de tu formulario (15–20 min):** llego con tus datos revisados para no perder media hora preguntando lo básico.
+  - **Lectura previa de tu formulario (20–30 min):** llego con tus datos revisados para no perder media hora preguntando lo básico.
   - **Sesión de diagnóstico por Meet (1 hora 1 a 1):** desarmamos costos, márgenes y cuellos de botella en vivo.
   - **Hoja de rentabilidad:** ves cuánto deja hoy cada servicio y cuál es tu tarifa mínima para no perder dinero.
   - **Semáforo de las 5 etapas:** ubicas en verde, amarillo o rojo Base, Unidad, Equipo, Contratos y Sistema.
@@ -174,7 +174,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 
 | Pregunta | Respuesta |
 |---|---|
-| No tengo tiempo, paro en la calle todo el día. | El formulario toma 15–20 minutos y el diagnóstico dura 1 hora por Meet. Está armado para no quitarte semanas de ruta ni pedirte carpetas eternas. |
+| No tengo tiempo, paro en la calle todo el día. | El formulario toma unos 5 minutos y el diagnóstico dura 1 hora por Meet. Está armado para no quitarte semanas de ruta ni pedirte carpetas eternas. |
 | Las empresas grandes solo trabajan con argolla. | Mi primer contrato grande también llegó por recomendación; lo que define si entras cuando se abre una puerta es tener números claros, cotización formal y operación ordenada. |
 | Quiero meter otro camión, ¿no me conviene más? | Justo en el diagnóstico proyectamos tu flujo de caja antes de sumar otra cuota mensual, para que no conviertas una expansión en un hueco de liquidez. |
 | Estoy en provincia, ¿esto me sirve? | El cálculo de costos, margen y tarifa mínima aplica igual; lo que no puedo garantizar —porque no está validado en todos los casos— es la demanda corporativa de tu plaza. |
@@ -182,7 +182,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 | ¿Qué pasa si después quiero seguir acompañado? | El plan de 30 días separa lo que puedes hacer solo de lo que conviene trabajar acompañado; el diagnóstico no te amarra a ningún plan ni tiene descuento oculto. |
 
 ---|---|
-| No tengo tiempo, paro en la calle. | Son 15–20 minutos previos y 1 hora en Meet. Yo también viví amarrado a la operación. |
+| No tengo tiempo, paro en la calle. | Son unos 5 minutos previos y 1 hora en Meet. Yo también viví amarrado a la operación. |
 | Las grandes solo trabajan con argolla. | Mi primer contrato grande también vino por recomendación; la diferencia es estar listo cuando se abre la puerta. |
 | Necesito otro camión. | Justo ahí revisamos si tu caja aguanta la cuota antes de firmarla. |
 | Estoy en provincia. | El cálculo de costos y tarifa mínima sirve igual; lo que no puedo garantizar es la demanda corporativa de tu plaza. |

@@ -40,7 +40,7 @@ const etapas = [
 ];
 
 const preguntas = [
-  ['No tengo tiempo, paro en la calle todo el día.', 'El formulario toma 15–20 minutos y el diagnóstico dura 1 hora por Meet. Está armado para no quitarte semanas de ruta ni pedirte carpetas eternas.'],
+  ['No tengo tiempo, paro en la calle todo el día.', 'El formulario toma unos 5 minutos y el diagnóstico dura 1 hora por Meet. Está armado para no quitarte semanas de ruta ni pedirte carpetas eternas.'],
   ['Las empresas grandes solo trabajan con argolla.', 'Mi primer contrato grande también llegó por recomendación; lo que define si entras cuando se abre una puerta es tener números claros, cotización formal y operación ordenada.'],
   ['Quiero meter otro camión, ¿no me conviene más?', 'Justo en el diagnóstico proyectamos tu flujo de caja antes de sumar otra cuota mensual, para que no conviertas una expansión en un hueco de liquidez.'],
   ['Estoy en provincia, ¿esto me sirve?', 'El cálculo de costos, margen y tarifa mínima aplica igual; lo que no puedo garantizar —porque no está validado en todos los casos— es la demanda corporativa de tu plaza.'],
@@ -182,7 +182,7 @@ export default function Pagina() {
               <h2>Así se hace (sin quitarte semanas)</h2>
               <ol className="pasos">
                 <li><b>Haz clic en el botón «Quiero mi diagnóstico».</b> Te lleva directo a WhatsApp y separas tu cupo.</li>
-                <li><b>Llenas un formulario corto</b> (15–20 min). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
+                <li><b>Llenas un formulario corto</b> (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
                 <li><b>Nos vemos 1 hora por Meet.</b> Ya revisé tu caso antes y calculamos en vivo.</li>
                 <li><b>Te llevas tu hoja y tu informe de 2 páginas</b> listos para ejecutar.</li>
               </ol>
@@ -197,7 +197,7 @@ export default function Pagina() {
               <h2>Diagnóstico Ruta Fija — S/ 300 <span>(pago único)</span></h2>
               <p className="oferta-intro">Una revisión técnica de tu operación para dejar de cotizar a ciegas.</p>
               <ul className="incluye">
-                <li><IconoOferta d={iconos.previa} /><span><b>Lectura previa de tu formulario (15–20 min):</b> llego con tus datos revisados para no perder media hora preguntando lo básico.</span></li>
+                <li><IconoOferta d={iconos.previa} /><span><b>Lectura previa de tu formulario (20–30 min):</b> llego con tus datos revisados para no perder media hora preguntando lo básico.</span></li>
                 <li><IconoOferta d={iconos.meet} /><span><b>Sesión de diagnóstico por Meet (1 hora 1 a 1):</b> desarmamos costos, márgenes y cuellos de botella en vivo.</span></li>
                 <li><IconoOferta d={iconos.hoja} /><span><b>Hoja de rentabilidad:</b> ves cuánto deja hoy cada servicio y cuál es tu tarifa mínima para no perder dinero.</span></li>
                 <li><IconoOferta d={iconos.semaforo} /><span><b>Semáforo de las 5 etapas:</b> ubicas en verde, amarillo o rojo Base, Unidad, Equipo, Contratos y Sistema.</span></li>
