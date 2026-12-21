@@ -283,7 +283,6 @@ export default function Formulario() {
           <div className="fm-cabecera" key={`cab-${paso}`}>
             <h1 ref={titulo} tabIndex={-1}>{info.titulo}</h1>
             <p className="fm-paraque"><Icono d={INFO} /><span>{info.paraQue}</span></p>
-            <p className="fm-leyenda"><span className="fm-req" aria-hidden="true">*</span> Obligatorio</p>
           </div>
 
           {nErrores > 0 && (
