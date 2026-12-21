@@ -29,7 +29,7 @@ function Cabecera({ guardado }) {
     <header className="fm-top">
       <img className="fm-logo" src={LOGO} alt="Ruta Fija de Miguel Chinchay" width="489" height="170" />
       <p className={`fm-guardado ${guardado ? 'visible' : ''}`} role="status" aria-live="polite">
-        <Icono d={CHECK} /> Guardado en este celular
+        <Icono d={CHECK} /><span className="fm-guardado-txt"> Guardado en este celular</span>
       </p>
     </header>
   );
@@ -283,6 +283,7 @@ export default function Formulario() {
           <div className="fm-cabecera" key={`cab-${paso}`}>
             <h1 ref={titulo} tabIndex={-1}>{info.titulo}</h1>
             <p className="fm-paraque"><Icono d={INFO} /><span>{info.paraQue}</span></p>
+            <p className="fm-leyenda"><span className="fm-req" aria-hidden="true">*</span> Obligatorio</p>
           </div>
 
           {nErrores > 0 && (

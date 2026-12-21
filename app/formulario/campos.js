@@ -10,7 +10,6 @@ export const DISCO = 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6';
 export const PREGUNTA = 'M9.1 9a3 3 0 115.8 1c-.6 1.2-1.9 1.6-2.4 2.5M12 17h.01';
 export const FLECHA_DER = 'M4 12h15M13 6l6 6-6 6';
 export const FLECHA_IZQ = 'M20 12H5M11 6l-6 6 6 6';
-export const WHATSAPP_ICONO = 'M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.8-1zM9 9c0 3 3 6 6 6l1-1.5-2-1-.8.8c-.9-.4-1.7-1.200-2.100-2.100l.8-.8-1-2z';
 
 export function Icono({ d, className = '' }) {
   return (
@@ -20,18 +19,35 @@ export function Icono({ d, className = '' }) {
   );
 }
 
+/* Filtros: limpian lo que escribe o pega el cliente, así nunca queda algo que no corresponde en el campo. */
+const soloDigitos = (max) => (v) => v.replace(/\D/g, '').slice(0, max);
+export const FILTROS = {
+  letras: (v) => v.replace(/[^\p{L}\s]/gu, '').replace(/^\s+/, '').replace(/\s{2,}/g, ' ').slice(0, 80), // solo letras y espacios
+  whatsapp: soloDigitos(9),                                    // solo números, 9 como máximo
+  entero2: soloDigitos(2),                                     // servicios del mes (0 a 99)
+  entero4: soloDigitos(4),                                     // kilómetros
+  decimal: (v) => {                                            // soles: números y, si quiere, 2 decimales
+    let s = v.replace(/,/g, '.').replace(/[^\d.]/g, '');
+    const i = s.indexOf('.');
+    if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '').slice(0, 2);
+    return s.slice(0, 9);
+  },
+  ruta: (v) => v.replace(/[^\p{L}\p{N}\s\-–—.,/()]/gu, '').replace(/^\s+/, '').slice(0, 120),
+};
+
 const idDe = (ruta) => `f-${ruta.replace(/\./g, '-')}`;
 
-// Marco común: etiqueta, ayuda y error. «grupo» = varias opciones (la etiqueta no apunta a un solo input).
-function Bloque({ id, label, ayuda, error, grupo, children }) {
+// Marco común: etiqueta (con asterisco rojo si es obligatoria), ayuda y error.
+function Bloque({ id, label, ayuda, error, grupo, req, children }) {
   const ayudaId = ayuda ? `${id}-ayuda` : undefined;
   const errId = error ? `${id}-err` : undefined;
   const describedby = [ayudaId, errId].filter(Boolean).join(' ') || undefined;
+  const marca = req ? <><span className="fm-req" aria-hidden="true"> *</span><span className="fm-sr"> (obligatorio)</span></> : null;
   return (
     <div className="fm-campo">
       {grupo
-        ? <p className="fm-label" id={`${id}-label`}>{label}</p>
-        : <label className="fm-label" htmlFor={id}>{label}</label>}
+        ? <p className="fm-label" id={`${id}-label`}>{label}{marca}</p>
+        : <label className="fm-label" htmlFor={id}>{label}{marca}</label>}
       {ayuda && <p className="fm-ayuda" id={ayudaId}>{ayuda}</p>}
       {children(describedby)}
       {error && <p className="fm-error" id={errId}><Icono d={ALERTA} />{error}</p>}
@@ -39,13 +55,14 @@ function Bloque({ id, label, ayuda, error, grupo, children }) {
   );
 }
 
-/* Texto o número. «prefijo» (S/) y «sufijo» (km) van dentro del campo; «ns» agrega el botón «No sé». */
-export function Texto({ ruta, valor, set, err, label, ayuda, modo, auto, tipo = 'text', prefijo, sufijo, ns, placeholder, maxLength }) {
+/* Texto o número. «filtro» limpia lo escrito; «prefijo» (S/) y «sufijo» (km) van dentro del campo; «ns» agrega «No sé». */
+export function Texto({ ruta, valor, set, err, label, ayuda, modo, auto, tipo = 'text', prefijo, sufijo, ns, placeholder, maxLength, filtro, req }) {
   const id = idDe(ruta);
   const error = err[ruta];
   const esNS = valor === NS;
+  const limpiar = filtro ? FILTROS[filtro] : (v) => v;
   return (
-    <Bloque id={id} label={label} ayuda={ayuda} error={error}>
+    <Bloque id={id} label={label} ayuda={ayuda} error={error} req={req}>
       {(describedby) => (
         <>
           <div className={`fm-grupo ${prefijo ? 'con-prefijo' : ''} ${sufijo ? 'con-sufijo' : ''}`}>
@@ -54,7 +71,8 @@ export function Texto({ ruta, valor, set, err, label, ayuda, modo, auto, tipo = 
               id={id} name={ruta} type={tipo} inputMode={modo} autoComplete={auto || 'off'} maxLength={maxLength}
               value={esNS ? '' : valor} disabled={esNS}
               placeholder={esNS ? 'No sé' : placeholder}
-              onChange={(e) => set(ruta, e.target.value)}
+              onChange={(e) => set(ruta, limpiar(e.target.value))}
+              aria-required={req ? 'true' : undefined}
               aria-invalid={error ? 'true' : undefined} aria-describedby={describedby}
             />
             {sufijo && <span className="fm-afijo fm-sufijo" aria-hidden="true">{sufijo}</span>}
@@ -70,15 +88,16 @@ export function Texto({ ruta, valor, set, err, label, ayuda, modo, auto, tipo = 
   );
 }
 
-export function Area({ ruta, valor, set, err, label, ayuda, placeholder, maxLength }) {
+export function Area({ ruta, valor, set, err, label, ayuda, placeholder, maxLength, req }) {
   const id = idDe(ruta);
   const error = err[ruta];
   return (
-    <Bloque id={id} label={label} ayuda={ayuda} error={error}>
+    <Bloque id={id} label={label} ayuda={ayuda} error={error} req={req}>
       {(describedby) => (
         <textarea
           id={id} name={ruta} rows={4} maxLength={maxLength ? maxLength + 200 : undefined} value={valor} placeholder={placeholder}
           onChange={(e) => set(ruta, e.target.value)}
+          aria-required={req ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined} aria-describedby={describedby}
         />
       )}
@@ -86,14 +105,15 @@ export function Area({ ruta, valor, set, err, label, ayuda, placeholder, maxLeng
   );
 }
 
-export function Lista({ ruta, valor, set, err, label, ayuda, opciones, auto }) {
+export function Lista({ ruta, valor, set, err, label, ayuda, opciones, auto, req }) {
   const id = idDe(ruta);
   const error = err[ruta];
   return (
-    <Bloque id={id} label={label} ayuda={ayuda} error={error}>
+    <Bloque id={id} label={label} ayuda={ayuda} error={error} req={req}>
       {(describedby) => (
         <div className="fm-grupo fm-select">
           <select id={id} name={ruta} value={valor} autoComplete={auto} onChange={(e) => set(ruta, e.target.value)}
+            aria-required={req ? 'true' : undefined}
             aria-invalid={error ? 'true' : undefined} aria-describedby={describedby}>
             <option value="">Elige una opción</option>
             {opciones.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -105,15 +125,14 @@ export function Lista({ ruta, valor, set, err, label, ayuda, opciones, auto }) {
 }
 
 /* Opciones en fichas. variante: 'fichas' (varias por fila), 'columna' (una por fila) o 'tres' (Sí / A medias / No). */
-export function Opciones({ ruta, valor, set, err, label, ayuda, lista, variante = 'fichas' }) {
+export function Opciones({ ruta, valor, set, err, label, ayuda, lista, variante = 'fichas', req }) {
   const id = idDe(ruta);
   const error = err[ruta];
-  const ayudaId = ayuda ? `${id}-ayuda` : undefined;
-  const errId = error ? `${id}-err` : undefined;
   return (
-    <Bloque id={id} label={label} ayuda={ayuda} error={error} grupo>
+    <Bloque id={id} label={label} ayuda={ayuda} error={error} grupo req={req}>
       {(describedby) => (
-        <div className={`fm-opciones fm-${variante}`} role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={describedby || undefined} aria-invalid={error ? 'true' : undefined} data-ayuda={ayudaId} data-err={errId}>
+        <div className={`fm-opciones fm-${variante}`} role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={describedby || undefined}
+          aria-required={req ? 'true' : undefined} aria-invalid={error ? 'true' : undefined}>
           {lista.map(([k, texto]) => (
             <label key={k} className={`fm-ficha ${valor === k ? 'marcada' : ''}`}>
               <input type="radio" name={ruta} value={k} checked={valor === k} onChange={() => set(ruta, k)} />
@@ -127,7 +146,7 @@ export function Opciones({ ruta, valor, set, err, label, ayuda, lista, variante 
   );
 }
 
-export function Casilla({ ruta, valor, set, err, children }) {
+export function Casilla({ ruta, valor, set, err, children, req }) {
   const id = idDe(ruta);
   const error = err[ruta];
   const errId = error ? `${id}-err` : undefined;
@@ -135,9 +154,9 @@ export function Casilla({ ruta, valor, set, err, children }) {
     <div className="fm-campo">
       <label className={`fm-casilla ${valor ? 'marcada' : ''}`} htmlFor={id}>
         <input id={id} type="checkbox" name={ruta} checked={valor} onChange={(e) => set(ruta, e.target.checked)}
-          aria-invalid={error ? 'true' : undefined} aria-describedby={errId} />
+          aria-required={req ? 'true' : undefined} aria-invalid={error ? 'true' : undefined} aria-describedby={errId} />
         <span className="fm-caja" aria-hidden="true"><Icono d={CHECK} /></span>
-        <span>{children}</span>
+        <span>{children}{req && <><span className="fm-req" aria-hidden="true"> *</span><span className="fm-sr"> (obligatorio)</span></>}</span>
       </label>
       {error && <p className="fm-error" id={errId}><Icono d={ALERTA} />{error}</p>}
     </div>

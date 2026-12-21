@@ -24,10 +24,10 @@ export function validarPaso(id, d) {
   const e = {};
   if (id === 'contacto') {
     const c = d.contacto;
-    if (c.nombre.trim().length < 3 || c.nombre.length > 80 || !/\p{L}/u.test(c.nombre)) e['contacto.nombre'] = 'Escribe tu nombre completo (solo letras, máximo 80 caracteres).';
-    if (!normalizarWhatsapp(c.whatsapp)) e['contacto.whatsapp'] = 'Escribe un celular de 9 dígitos que empiece con 9. Ejemplo: 987 654 321.';
+    if (!/^[\p{L}]+(\s[\p{L}]+)*\s?$/u.test(c.nombre) || c.nombre.replace(/\s/g, '').length < 3 || c.nombre.length > 80) e['contacto.nombre'] = 'Escribe tu nombre completo, solo con letras (sin números ni signos).';
+    if (!/^9\d{8}$/.test(c.whatsapp)) e['contacto.whatsapp'] = 'Escribe 9 números, sin espacios ni signos, y que empiece con 9. Ejemplo: 987654321.';
     if (!c.zona) e['contacto.zona'] = 'Elige dónde operas.';
-    if (c.zona === OTRA_PROVINCIA && c.zonaOtra.trim().length < 2) e['contacto.zonaOtra'] = 'Escribe en qué provincia operas.';
+    if (c.zona === OTRA_PROVINCIA && !/^\p{L}[\p{L}\s]{1,}$/u.test(c.zonaOtra.trim())) e['contacto.zonaOtra'] = 'Escribe en qué provincia operas, solo con letras.';
     if (!c.acepto) e['contacto.acepto'] = 'Necesito tu autorización para usar tus datos en tu diagnóstico.';
   }
   if (id === 'operacion') {
@@ -35,14 +35,12 @@ export function validarPaso(id, d) {
     if (!o.camiones) e['operacion.camiones'] = 'Elige cuántos camiones tienes.';
     if (!o.carga) e['operacion.carga'] = 'Elige qué carga mueve tu camión principal.';
     if (!o.quien) e['operacion.quien'] = 'Elige quién lo maneja.';
-    const s = num(o.servicios);
-    if (!(Number.isInteger(s) && s >= 0 && s <= 99)) e['operacion.servicios'] = 'Escribe cuántos servicios hizo el último mes, con un número entero. Si no salió, pon 0.';
+    if (!/^\d{1,2}$/.test(o.servicios)) e['operacion.servicios'] = 'Escribe solo números: cuántos servicios hizo el último mes (de 0 a 99). Si no salió, pon 0.';
   }
   if (id === 'servicio') {
     const s = d.servicio;
     if (s.ruta.trim().length < 3 || s.ruta.length > 120) e['servicio.ruta'] = 'Escribe la ruta. Ejemplo: Lima – Huaral, ida y vuelta (máximo 120 caracteres).';
-    const km = num(s.km);
-    if (!(km > 0 && km <= 5000)) e['servicio.km'] = 'Escribe los kilómetros totales, contando el regreso. Ejemplo: 180.';
+    if (!/^\d{1,4}$/.test(s.km) || Number(s.km) < 1 || Number(s.km) > 5000) e['servicio.km'] = 'Escribe solo números, contando el regreso (de 1 a 5000). Ejemplo: 180.';
     const tarifa = num(s.tarifa);
     if (!(tarifa > 0 && tarifa <= 100000)) e['servicio.tarifa'] = 'Escribe cuánto cobras por ese servicio, sin IGV. Ejemplo: 900.';
     if (s.libre === '') e['servicio.libre'] = 'Escribe un monto aproximado o marca «No sé».';
