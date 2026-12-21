@@ -1,6 +1,6 @@
 'use client';
 import { Texto, Area, Lista, Opciones, Casilla } from '../formulario-comun/campos';
-import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
+import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, RESPUESTAS, PREGUNTAS } from './datos';
 
 export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {
   const c = d.contacto;
@@ -55,7 +55,13 @@ function Clave({ d, set, err }) {
   const c = d.clave;
   return (
     <>
-      <Texto req filtro="decimal" ruta="clave.cuota" valor={c.cuota} set={set} err={err} ns modo="decimal" prefijo="S/" label="¿Cuánto pagas de cuota al mes por ese camión?" ayuda="Si ya lo terminaste de pagar, escribe 0." />
+      <Opciones req ruta="clave.situacion" valor={c.situacion} set={set} err={err} label="¿Cómo está tu camión principal?" lista={SITUACION} variante="columna" />
+      {(c.situacion === 'pagando' || c.situacion === 'alquilado') && (
+        <Texto req filtro="decimal" ruta="clave.cuota" valor={c.cuota} set={set} err={err} ns modo="decimal" prefijo="S/" label={c.situacion === 'alquilado' ? '¿Cuánto pagas de alquiler al mes por ese camión?' : '¿Cuánto pagas de cuota al mes por ese camión?'} ayuda="Solo números. Ejemplo: 2500." />
+      )}
+      {c.situacion === 'pagado' && (
+        <Texto req filtro="decimal" ruta="clave.valor" valor={c.valor} set={set} err={err} ns modo="decimal" prefijo="S/" label="¿Cuánto crees que vale hoy tu camión, más o menos?" ayuda="Un monto aproximado. Me sirve para calcular cuánto conviene apartar cada mes para renovarlo." />
+      )}
       <Opciones req ruta="clave.cliente" valor={c.cliente} set={set} err={err} label="¿Tienes algún cliente fijo?" lista={CLIENTE} variante="columna" />
     </>
   );

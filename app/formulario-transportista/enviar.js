@@ -1,5 +1,5 @@
 import { WHATSAPP } from '../config';
-import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
+import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from './validar';
 
 // Las respuestas viajan a una hoja de Google (Apps Script). Pasos en FORMULARIO-GOOGLE-SHEETS.md.
@@ -27,7 +27,9 @@ export function carga(d) {
     km: num(d.servicio.km),
     tarifa_sin_igv: num(d.servicio.tarifa),
     cree_que_le_queda: d.servicio.libre === NS ? 'No sé' : num(d.servicio.libre),
-    cuota_mensual: d.clave.cuota === NS ? 'No sé' : num(d.clave.cuota),
+    situacion_camion: et(SITUACION, d.clave.situacion),
+    cuota_mensual: d.clave.situacion === 'pagado' ? 0 : d.clave.cuota === NS ? 'No sé' : num(d.clave.cuota),
+    valor_camion: d.clave.situacion === 'pagado' ? (d.clave.valor === NS ? 'No sé' : num(d.clave.valor)) : '',
     cliente_fijo: et(CLIENTE, d.clave.cliente),
     M01: et(RESPUESTAS, d.semaforo.M01),
     M05: et(RESPUESTAS, d.semaforo.M05),
@@ -67,7 +69,11 @@ export function textoResumen(d) {
     `Servicio más frecuente: ${f.ruta}`,
     `Km: ${f.km} · Cobra: S/ ${f.tarifa_sin_igv} (sin IGV)`,
     `Cree que le queda: ${f.cree_que_le_queda === 'No sé' ? 'No sé' : `S/ ${f.cree_que_le_queda}`}`,
-    `Cuota mensual: ${f.cuota_mensual === 'No sé' ? 'No sé' : `S/ ${f.cuota_mensual}`} · Cliente fijo: ${f.cliente_fijo}`, '',
+    `Camión: ${f.situacion_camion}`,
+    d.clave.situacion === 'pagado'
+      ? `Valor aproximado: ${f.valor_camion === 'No sé' ? 'No sé' : `S/ ${f.valor_camion}`}`
+      : `Cuota o alquiler mensual: ${f.cuota_mensual === 'No sé' ? 'No sé' : `S/ ${f.cuota_mensual}`}`,
+    `Cliente fijo: ${f.cliente_fijo}`, '',
     'SEMÁFORO (5 preguntas)',
     ...PREGUNTAS.map((p) => `  ${p.id} ${p.texto} → ${f[p.id]}`), '',
     `Le preocupa: ${f.le_preocupa}`, `Quiere lograr: ${f.quiere_lograr || '—'}`,

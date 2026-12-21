@@ -15,7 +15,7 @@ var COLUMNAS = [
   'fecha', 'nombre', 'whatsapp', 'zona', 'consentimiento',
   'camiones', 'carga', 'quien_maneja', 'servicios_mes',
   'ruta', 'km', 'tarifa_sin_igv', 'cree_que_le_queda',
-  'cuota_mensual', 'cliente_fijo',
+  'situacion_camion', 'cuota_mensual', 'valor_camion', 'cliente_fijo',
   'M01', 'M05', 'M07', 'M11', 'M13',
   'le_preocupa', 'quiere_lograr', 'pregunta_para_miguel'
 ];
@@ -32,7 +32,7 @@ var COLUMNAS_INVERSOR = [
   'le_preocupa', 'quiere_lograr', 'pregunta_para_miguel'
 ];
 
-var NUMERICAS = ['servicios_mes', 'km', 'tarifa_sin_igv', 'cree_que_le_queda', 'cuota_mensual',
+var NUMERICAS = ['servicios_mes', 'km', 'tarifa_sin_igv', 'cree_que_le_queda', 'cuota_mensual', 'valor_camion',
   'dinero_hoy', 'inicial', 'retiro_mensual', 'precio_unidad', 'servicios_mes_esperados', 'tarifa_esperada'];
 
 // ====== RECIBE EL FORMULARIO ======
@@ -179,7 +179,7 @@ function probarEnvio() {
     fecha: new Date().toISOString(), nombre: 'Prueba Ruta Fija', whatsapp: '51987654321', zona: 'Huaral',
     consentimiento: 'Sí', camiones: '1 camión', carga: 'Refrigerada', quien_maneja: 'Yo mismo', servicios_mes: 18,
     ruta: 'Lima – Huaral, ida y vuelta', km: 180, tarifa_sin_igv: 900, cree_que_le_queda: 'No sé',
-    cuota_mensual: 2500, cliente_fijo: 'Sí, con contrato o acuerdo por escrito',
+    situacion_camion: 'Lo estoy pagando (cuotas o leasing)', cuota_mensual: 2500, valor_camion: '', cliente_fijo: 'Sí, con contrato o acuerdo por escrito',
     M01: 'Sí', M05: 'A medias', M07: 'No', M11: 'Sí', M13: 'A medias',
     le_preocupa: 'Texto de prueba', quiere_lograr: '', pregunta_para_miguel: ''
   }) } });

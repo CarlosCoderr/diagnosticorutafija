@@ -30,7 +30,7 @@ La política de seguridad de la web (`app/layout.js` y `public/_headers`) ya aut
 - **Dos formularios, dos pestañas:** las respuestas del transportista caen en «Respuestas» y las del inversor en «Respuestas inversor». Cada una se crea sola con su propio orden de columnas. Para probar, ejecuta `probarEnvio` (transportista) y `probarEnvioInversor` (inversor).
 - Crea sola la pestaña «Respuestas» con encabezados azul noche, primera fila y dos primeras columnas fijas.
 - Agrega al final dos columnas de trabajo para Miguel: **estado** (Nuevo, Contactado, Reunión agendada, Reunión hecha, Cobrado, Descartado) y **notas_miguel**.
-- Los números (`servicios_mes`, `km`, `tarifa_sin_igv`, `cuota_mensual`, `cree_que_le_queda`) llegan como número; si el cliente puso «No sé», llega como texto.
+- Los números (`servicios_mes`, `km`, `tarifa_sin_igv`, `cuota_mensual`, `valor_camion`, `cree_que_le_queda`) llegan como número; si el cliente puso «No sé», llega como texto.
 - Rechaza envíos falsos: revisa nombre, WhatsApp (9 dígitos que empiecen con 9), consentimiento, ruta, kilómetros, tarifa y preocupación. También frena a un mismo número que envíe más de 5 veces en una hora.
 - Protege la hoja de fórmulas maliciosas: un texto que empiece con `=`, `+`, `-` o `@` se guarda como texto.
 
@@ -41,7 +41,9 @@ La política de seguridad de la web (`app/layout.js` y `public/_headers`) ya aut
 | `servicios_mes` | servicios_mes |
 | `km` | km |
 | `tarifa_sin_igv` | tarifa |
-| `cuota_mensual` | cuota |
+| `situacion_camion` | Si el camión ya está pagado, lo está pagando o es alquilado (F13) |
+| `cuota_mensual` | cuota o alquiler (F13a); 0 si ya está pagado |
+| `valor_camion` | valor aproximado del camión, solo si ya está pagado (F13b) |
 | `cree_que_le_queda` | se compara en la reunión con la utilidad calculada |
 
 ## Si algo falla

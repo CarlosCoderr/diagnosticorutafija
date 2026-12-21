@@ -52,10 +52,14 @@ export function validarPaso(id, d) {
   }
   if (id === 'clave') {
     const c = d.clave;
-    if (c.cuota === '') e['clave.cuota'] = 'Escribe tu cuota mensual, o 0 si ya la terminaste de pagar, o marca «No sé».';
-    else if (c.cuota !== NS) {
-      const cuota = num(c.cuota);
-      if (!(cuota >= 0 && cuota <= 100000)) e['clave.cuota'] = 'Escribe solo números. Ejemplo: 2500.';
+    if (!c.situacion) e['clave.situacion'] = 'Elige una opción.';
+    if (c.situacion === 'pagando' || c.situacion === 'alquilado') {
+      if (c.cuota === '') e['clave.cuota'] = 'Escribe el monto mensual o marca «No sé».';
+      else if (c.cuota !== NS && !(num(c.cuota) > 0 && num(c.cuota) <= 100000)) e['clave.cuota'] = 'Escribe solo números, mayor que 0. Ejemplo: 2500.';
+    }
+    if (c.situacion === 'pagado') {
+      if (c.valor === '') e['clave.valor'] = 'Escribe un monto aproximado o marca «No sé».';
+      else if (c.valor !== NS && !(num(c.valor) > 0 && num(c.valor) <= 2000000)) e['clave.valor'] = 'Escribe solo números. Ejemplo: 120000.';
     }
     if (!c.cliente) e['clave.cliente'] = 'Elige una opción.';
   }

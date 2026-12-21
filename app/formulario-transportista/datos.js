@@ -19,8 +19,8 @@ export const PASOS = [
     paraQue: 'Con esto hago una primera cuenta antes de la reunión. Después la afinamos juntos con tus facturas.',
   },
   {
-    id: 'clave', corto: 'Cuota y clientes', titulo: 'Dos datos clave',
-    paraQue: 'La cuota pesa más que casi cualquier otro costo, y saber si tienes clientes fijos me dice en qué etapa estás.',
+    id: 'clave', corto: 'Tu camión y clientes', titulo: 'Tu camión y tus clientes',
+    paraQue: 'Si el camión ya es tuyo o lo estás pagando cambia por completo la cuenta, y saber si tienes clientes fijos me dice en qué etapa estás.',
   },
   {
     id: 'empresa', corto: 'Tu empresa', titulo: 'Tu empresa hoy',
@@ -46,6 +46,11 @@ export const CLIENTE = [
   ['verbal', 'Sí, pero sin nada escrito'],
   ['no', 'No, solo servicios sueltos'],
 ];
+export const SITUACION = [
+  ['pagado', 'Ya está pagado, es mío'],
+  ['pagando', 'Lo estoy pagando (cuotas o leasing)'],
+  ['alquilado', 'Es de otra persona y le pago alquiler'],
+];
 export const RESPUESTAS = [['si', 'Sí'], ['medias', 'A medias'], ['no', 'No']];
 
 // Una pregunta por etapa del semáforo (Base, Unidad, Equipo, Contratos, Sistema)
@@ -64,7 +69,7 @@ export function estadoInicial() {
     contacto: { nombre: '', whatsapp: '', zona: '', zonaOtra: '', acepto: false },
     operacion: { camiones: '', carga: '', quien: '', servicios: '' },
     servicio: { ruta: '', km: '', tarifa: '', libre: '' },
-    clave: { cuota: '', cliente: '' },
+    clave: { situacion: '', cuota: '', valor: '', cliente: '' },
     semaforo: { M01: '', M05: '', M07: '', M11: '', M13: '' },
     palabras: { g1: '', g2: '', g3: '' },
     web: '', // campo trampa contra robots: debe quedar vacío
