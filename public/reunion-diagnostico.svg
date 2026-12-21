@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D5DD"/><stop offset="1" stop-color="#E4EAEE"/></linearGradient>
+</defs>
+<rect width="800" height="900" fill="url(#w)"/>
+<rect y="640" width="800" height="260" fill="#5A6B78"/>
+<rect y="636" width="800" height="10" fill="#3F5160"/>
+<!-- andén y camión -->
+<rect x="60" y="120" width="680" height="420" rx="10" fill="#B3C2CD"/>
+<rect x="110" y="170" width="260" height="370" rx="8" fill="#fff"/>
+<rect x="125" y="185" width="230" height="320" rx="6" fill="#EEF2F4"/>
+<line x1="240" y1="185" x2="240" y2="505" stroke="#C3CDD4" stroke-width="3"/>
+<rect x="110" y="520" width="260" height="22" fill="#C3CDD4"/>
+<rect x="420" y="250" width="270" height="290" rx="8" fill="#9FB1BE"/>
+<g stroke="#8398A7" stroke-width="3"><line x1="420" y1="300" x2="690" y2="300"/><line x1="420" y1="350" x2="690" y2="350"/><line x1="420" y1="400" x2="690" y2="400"/><line x1="420" y1="450" x2="690" y2="450"/><line x1="420" y1="500" x2="690" y2="500"/></g>
+<!-- escritorio -->
+<rect x="0" y="600" width="800" height="40" fill="#0F2433"/>
+<!-- laptop -->
+<path d="M150 610 L190 330 H610 L650 610 Z" fill="#0F2433"/>
+<path d="M170 595 L204 345 H596 L630 595 Z" fill="#fff"/>
+<rect x="110" y="610" width="580" height="22" rx="8" fill="#3F5160"/>
+<!-- pantalla: hoja de rentabilidad + videollamada -->
+<rect x="222" y="365" width="190" height="130" rx="8" fill="#F3F5F6"/>
+<circle cx="317" cy="415" r="22" fill="#9FB6C6"/>
+<rect x="282" y="445" width="70" height="36" rx="18" fill="#9FB6C6"/>
+<rect x="430" y="365" width="150" height="14" rx="4" fill="#0F2433"/>
+<rect x="430" y="395" width="150" height="10" rx="4" fill="#C3CDD4"/>
+<rect x="430" y="415" width="110" height="10" rx="4" fill="#C3CDD4"/>
+<rect x="430" y="445" width="30" height="45" fill="#1F7A4D"/>
+<rect x="470" y="460" width="30" height="30" fill="#F2C230"/>
+<rect x="510" y="470" width="30" height="20" fill="#B9322D"/>
+<rect x="222" y="510" width="358" height="12" rx="6" fill="#F3F5F6"/>
+<rect x="222" y="535" width="250" height="12" rx="6" fill="#F3F5F6"/>
+</svg>

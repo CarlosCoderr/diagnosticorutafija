@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C7D3"/><stop offset="1" stop-color="#E4EAEE"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#s)"/>
+<rect y="700" width="800" height="300" fill="#5A6B78"/>
+<g stroke="#C3CDD4" stroke-width="6" stroke-dasharray="40 30"><line x1="0" y1="900" x2="800" y2="900"/></g>
+<!-- nave -->
+<rect x="40" y="210" width="720" height="400" fill="#F3F5F6"/>
+<rect x="40" y="190" width="720" height="40" fill="#0F2433"/>
+<g fill="#C3CDD4"><rect x="90" y="300" width="170" height="270"/><rect x="315" y="300" width="170" height="270"/><rect x="540" y="300" width="170" height="270"/></g>
+<g stroke="#9FB1BE" stroke-width="4"><line x1="90" y1="360" x2="260" y2="360"/><line x1="90" y1="420" x2="260" y2="420"/><line x1="90" y1="480" x2="260" y2="480"/><line x1="315" y1="360" x2="485" y2="360"/><line x1="315" y1="420" x2="485" y2="420"/><line x1="315" y1="480" x2="485" y2="480"/><line x1="540" y1="360" x2="710" y2="360"/><line x1="540" y1="420" x2="710" y2="420"/><line x1="540" y1="480" x2="710" y2="480"/></g>
+<rect x="40" y="600" width="720" height="16" fill="#3F5160"/>
+<!-- camiones -->
+<g>
+<rect x="70" y="520" width="330" height="180" rx="10" fill="#fff"/>
+<path d="M400 560h60l40 55v85H400z" fill="#fff"/>
+<path d="M412 575h42l24 36h-66z" fill="#7FA3BD"/>
+<rect x="70" y="690" width="430" height="14" fill="#0F2433"/>
+<circle cx="140" cy="710" r="28" fill="#0F2433"/><circle cx="210" cy="710" r="28" fill="#0F2433"/><circle cx="450" cy="710" r="28" fill="#0F2433"/>
+<circle cx="140" cy="710" r="12" fill="#C3CDD4"/><circle cx="210" cy="710" r="12" fill="#C3CDD4"/><circle cx="450" cy="710" r="12" fill="#C3CDD4"/>
+</g>
+<g>
+<rect x="320" y="770" width="330" height="170" rx="10" fill="#fff"/>
+<path d="M650 806h58l38 52v82H650z" fill="#fff"/>
+<path d="M662 820h40l22 34h-62z" fill="#7FA3BD"/>
+<rect x="320" y="930" width="426" height="14" fill="#0F2433"/>
+<circle cx="390" cy="950" r="28" fill="#0F2433"/><circle cx="460" cy="950" r="28" fill="#0F2433"/><circle cx="695" cy="950" r="28" fill="#0F2433"/>
+<circle cx="390" cy="950" r="12" fill="#C3CDD4"/><circle cx="460" cy="950" r="12" fill="#C3CDD4"/><circle cx="695" cy="950" r="12" fill="#C3CDD4"/>
+</g>
+</svg>
