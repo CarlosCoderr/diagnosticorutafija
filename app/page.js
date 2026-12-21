@@ -181,7 +181,8 @@ export default function Pagina() {
             <div className="asi-texto">
               <h2>Así se hace (sin quitarte semanas)</h2>
               <ol className="pasos">
-                <li><b>Haz clic en el botón «Quiero mi diagnóstico».</b> Te lleva directo a WhatsApp y separas tu cupo.</li>
+                <li><b>Haz clic en «Quiero mi diagnóstico».</b> Te lleva a WhatsApp, resolvemos tus dudas y eliges el día y la hora.</li>
+                <li><b>Pagas S/ 300</b> por Yape o transferencia y tu espacio queda confirmado.</li>
                 <li><b>Llenas un formulario corto</b> (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
                 <li><b>Nos vemos 1 hora por Meet.</b> Ya revisé tu caso antes y calculamos en vivo.</li>
                 <li><b>Te llevas tu hoja y tu informe de 2 páginas</b> listos para ejecutar.</li>
