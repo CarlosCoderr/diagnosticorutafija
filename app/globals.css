@@ -439,7 +439,7 @@ details p { padding-bottom: 1.25rem; }
 
 /* Logo más compacto en móvil */
 @media (max-width: 700px) {
-  .logo-marca, .hero-oscuro .logo-marca { width: 120px; }
+  .logo-marca, .hero-oscuro .logo-marca { width: 130px; }
   .hero-oscuro .logo-marca { margin-top: 1.25rem; margin-bottom: 1.25rem; }
 }
 
@@ -448,3 +448,14 @@ details p { padding-bottom: 1.25rem; }
 
 /* Línea que separa "Para quién" de "Preguntas frecuentes" */
 .faq-seccion { border-top: 2px solid var(--gris); }
+
+/* Móvil: sin espacio sobrante al final (el botón fijo se oculta solo cuando el pie está a la vista) */
+@media (max-width: 700px) {
+  body { padding-bottom: 0; }
+  .pie { padding-bottom: 2.75rem; }
+}
+
+/* Móvil / tablet vertical: al apilar columnas, la imagen va primero y el texto después */
+@media (max-width: 800px) {
+  .familiar-foto, .historia-foto, .asi-foto { order: -1; }
+}
