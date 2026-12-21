@@ -182,12 +182,12 @@ export default function Pagina() {
               <h2>Así se hace (sin quitarte semanas)</h2>
               <ol className="pasos">
                 <li><b>Haz clic en «Quiero mi diagnóstico».</b> Te lleva a WhatsApp, resolvemos tus dudas y eliges el día y la hora.</li>
-                <li><b>Pagas S/ 300</b> por Yape o transferencia y tu espacio queda confirmado.</li>
-                <li><b>Llenas un formulario corto</b> (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
+                <li><b>Pagas S/ 300</b> por Yape o transferencia y llenas un formulario corto (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
+                <li><b>Confirmo tu pago</b> y tu espacio queda reservado. Te mando el enlace de Meet.</li>
                 <li><b>Nos vemos 1 hora por Meet.</b> Ya revisé tu caso antes y calculamos en vivo.</li>
                 <li><b>Te llevas tu hoja y tu informe de 2 páginas</b> listos para ejecutar.</li>
               </ol>
-              <p className="tip"><strong>Tip:</strong> ten a la mano facturas, guías o estados de cuenta del último mes.</p>
+              <p className="tip"><strong>Tip:</strong> no tienes que enviarme documentos antes. En la reunión te pediré ver tus facturas o tu estado de cuenta del último mes.</p>
               <Boton />
             </div>
             <img loading="lazy" decoding="async" className="asi-foto" src="/reunion-diagnostico.svg" alt="Revisión de la hoja de rentabilidad en laptop junto a un camión frigorífico en el andén" width="800" height="900" />

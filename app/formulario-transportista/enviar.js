@@ -55,7 +55,6 @@ export async function enviar(d) {
 export const waLink = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 const quien = (d) => d.contacto.nombre.trim() || 'un transportista';
 export const mensajeAviso = (d) => `Hola Miguel, soy ${quien(d)}. Ya llené mi formulario del Diagnóstico Ruta Fija.`;
-export const mensajeFacturas = (d) => `Hola Miguel, soy ${quien(d)}. Te envío las fotos de mis facturas del último mes para el diagnóstico.`;
 
 // Texto plano con todas las respuestas (para copiar o pegar en WhatsApp)
 export function textoResumen(d) {

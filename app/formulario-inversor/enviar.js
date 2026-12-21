@@ -55,7 +55,6 @@ export async function enviar(d) {
 
 const quien = (d) => d.contacto.nombre.trim() || 'una persona interesada';
 export const mensajeAviso = (d) => `Hola Miguel, soy ${quien(d)}. Ya llené mi formulario del Diagnóstico Ruta Fija (inversor).`;
-export const mensajeCotizaciones = (d) => `Hola Miguel, soy ${quien(d)}. Te envío las cotizaciones que tengo para el diagnóstico.`;
 
 const s = (v) => (v === 'No sé' ? 'No sé' : v === '' ? '—' : `S/ ${v}`);
 // Texto plano con todas las respuestas (para copiar o pegar en WhatsApp)

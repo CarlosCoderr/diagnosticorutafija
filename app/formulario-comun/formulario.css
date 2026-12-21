@@ -190,8 +190,7 @@
 .fm-gracias .fm-btn-grande { margin-bottom: .5rem; }
 .fm-facturas, .fm-siguiente { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid #DDE3E8; text-align: left; }
 .fm-facturas h2, .fm-siguiente h2 { font: 600 1.25rem/1.2 var(--titulo); letter-spacing: .02em; text-transform: uppercase; color: var(--noche); margin-bottom: .75rem; }
-.fm-facturas p { margin-bottom: 1.25rem; }
-.fm-facturas .fm-btn { width: 100%; }
+.fm-facturas p { margin-bottom: 0; }
 .fm-siguiente ol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .fm-siguiente li { display: flex; align-items: center; gap: 1rem; }
 .fm-num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--noche); color: #fff; font: 600 1rem/1 var(--titulo); }

@@ -221,12 +221,8 @@ export default function Formulario({ cfg }) {
             </a>
 
             <div className="fm-facturas">
-              <h2>Mientras tanto, si puedes</h2>
+              <h2>Para la reunión</h2>
               <p>{extra.texto}</p>
-              <a className="fm-btn fm-btn-sec" href={waLink(extra.mensaje(d))} target="_blank" rel="noopener noreferrer">
-                {extra.boton}
-                <Icono d={FLECHA_DER} />
-              </a>
             </div>
 
             <div className="fm-siguiente">
