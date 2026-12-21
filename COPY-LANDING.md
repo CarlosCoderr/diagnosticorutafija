@@ -152,6 +152,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 
 **Sí es para ti si:**
 - Ya operas de 1 a 3 camiones (propios o en cuotas) y quieres orden real.
+- Aún no tienes camión y vas a comprar el primero (o manejas para otro y quieres independizarte): hay un formulario para ti y la reunión se centra en si te conviene comprar.
 - Vives de fletes sueltos y buscas estructura para cotizar con mayor criterio.
 - Aceptas ver tus números sin maquillaje, aunque duela el margen actual.
 - Estás dispuesto a revisar mantenimiento, choferes y control de viaje.
@@ -164,7 +165,6 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 - Estás dispuesto a recortar cadena de frío o permisos (MTC/DIGESA) para abaratar.
 - Esperas que te entreguen clientes corporativos garantizados por pagar S/ 300.
 - Solo quieres «curiosear» sin compartir datos básicos de tu operación.
-- Aún no tienes camión (esta versión está pensada para quien ya opera; la de inversores va en otra fase).
 
 ---
 

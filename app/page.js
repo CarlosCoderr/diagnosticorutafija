@@ -217,6 +217,7 @@ export default function Pagina() {
                 <h3>Sí es para ti si:</h3>
                 <ul>
                   <li>Ya operas de 1 a 3 camiones (propios o en cuotas) y quieres orden real.</li>
+                  <li>Aún no tienes camión y vas a comprar el primero (o manejas para otro y quieres independizarte): hay un formulario para ti y la reunión se centra en si te conviene comprar.</li>
                   <li>Vives de fletes sueltos y buscas estructura para cotizar con mayor criterio.</li>
                   <li>Aceptas ver tus números sin maquillaje, aunque duela el margen actual.</li>
                   <li>Estás dispuesto a revisar mantenimiento, choferes y control de viaje.</li>
@@ -232,7 +233,6 @@ export default function Pagina() {
                   <li>Estás dispuesto a recortar cadena de frío o permisos (MTC/DIGESA) para abaratar.</li>
                   <li>Esperas que te entreguen clientes corporativos garantizados por pagar S/ 300.</li>
                   <li>Solo quieres «curiosear» sin compartir datos básicos de tu operación.</li>
-                  <li>Aún no tienes camión (esta versión está pensada para quien ya opera; la de inversores va en otra fase).</li>
                 </ul>
               </div>
             </div>
