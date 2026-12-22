@@ -65,7 +65,7 @@ export function estadoInicial() {
     unidad: { carga: '', tipo: '', precio: '', pago: '', cuota: '' },
     cliente: { compromiso: '', servicios: '', tarifa: '' },
     semaforo: { MI01: '', MI05: '', MI07: '', MI11: '', MI13: '' },
-    palabras: { g1: '', g2: '', g3: '' },
+    palabras: { g1: '' },
     web: '', // campo trampa contra robots: debe quedar vacío
     enviado: false,
     modoEnvio: '',

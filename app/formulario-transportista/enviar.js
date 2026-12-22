@@ -35,8 +35,6 @@ export function carga(d) {
     M11: et(RESPUESTAS, d.semaforo.M11),
     M13: et(RESPUESTAS, d.semaforo.M13),
     le_preocupa: d.palabras.g1.trim(),
-    quiere_lograr: d.palabras.g2.trim(),
-    pregunta_para_miguel: d.palabras.g3.trim(),
   };
 }
 
