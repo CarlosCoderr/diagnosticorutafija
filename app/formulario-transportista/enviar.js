@@ -8,7 +8,7 @@ import { num, normalizarWhatsapp } from './validar';
 const et = (lista, v) => (lista.find(([k]) => k === v) || [])[1] || '—';
 const monto = (v) => (v === NS ? 'No sé' : v === '' || v == null ? '—' : String(num(v)));
 
-// Una fila plana: es lo que recibe la hoja de Google
+// Una fila plana, en el mismo orden que la pestaña «Respuestas» del Excel
 export function carga(d) {
   const c = d.contacto;
   return {
