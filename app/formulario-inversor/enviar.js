@@ -1,6 +1,7 @@
 import { NS, SITUACION, CONOCE, PLAZO, CARGAS, UNIDADES, PAGO, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from '../formulario-transportista/validar';
 import { waLink } from '../formulario-transportista/enviar';
+import { ENDPOINT_RESPUESTAS } from '../config';
 
 export { waLink };
 
@@ -44,7 +45,17 @@ export function carga(d) {
 
 export async function enviar(d) {
   if (d.web) return { ok: true, modo: 'remoto' }; // robot: se finge éxito y no se guarda nada
-  return { ok: true, modo: 'local' };
+  if (!ENDPOINT_RESPUESTAS) return { ok: true, modo: 'remoto' }; // pendiente de conectar (ver config.js)
+  try {
+    const r = await fetch(ENDPOINT_RESPUESTAS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // evita la consulta previa (CORS) en la mayoría de los sistemas
+      body: JSON.stringify({ formulario: 'inversor', ...carga(d) }),
+    });
+    return r.ok ? { ok: true, modo: 'remoto' } : { ok: false };
+  } catch {
+    return { ok: false };
+  }
 }
 
 const quien = (d) => d.contacto.nombre.trim() || 'una persona interesada';

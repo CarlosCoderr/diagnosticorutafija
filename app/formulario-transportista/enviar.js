@@ -1,4 +1,4 @@
-import { WHATSAPP } from '../config';
+import { WHATSAPP, ENDPOINT_RESPUESTAS } from '../config';
 import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from './validar';
 
@@ -42,7 +42,17 @@ export function carga(d) {
 
 export async function enviar(d) {
   if (d.web) return { ok: true, modo: 'remoto' }; // robot: se finge éxito y no se guarda nada
-  return { ok: true, modo: 'local' };
+  if (!ENDPOINT_RESPUESTAS) return { ok: true, modo: 'remoto' }; // pendiente de conectar (ver config.js)
+  try {
+    const r = await fetch(ENDPOINT_RESPUESTAS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // evita la consulta previa (CORS) en la mayoría de los sistemas
+      body: JSON.stringify({ formulario: 'transportista', ...carga(d) }),
+    });
+    return r.ok ? { ok: true, modo: 'remoto' } : { ok: false };
+  } catch {
+    return { ok: false };
+  }
 }
 
 export const waLink = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;

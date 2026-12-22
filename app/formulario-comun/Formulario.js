@@ -42,7 +42,7 @@ function Pie() {
 /* Formulario por pasos. Sirve para el del transportista y el del inversor: cada uno le pasa su «cfg»
    (pasos, preguntas, validación, envío y textos). 0 = bienvenida, 1..TOTAL = pasos, TOTAL + 1 = gracias. */
 export default function Formulario({ cfg }) {
-  const { pasos: PASOS, storageKey: STORAGE_KEY, estadoInicial, validarPaso, componentes: COMPONENTES, enviar, textoResumen, waLink, mensajeAviso, hero, extra } = cfg;
+  const { pasos: PASOS, storageKey: STORAGE_KEY, estadoInicial, validarPaso, componentes: COMPONENTES, enviar, hero, extra } = cfg;
   const TOTAL = PASOS.length;
   const [d, setD] = useState(estadoInicial);
   const [cargado, setCargado] = useState(false);
@@ -51,7 +51,6 @@ export default function Formulario({ cfg }) {
   const [guardado, setGuardado] = useState(false);
   const [aviso, setAviso] = useState('');
   const [envio, setEnvio] = useState('');
-  const [copiado, setCopiado] = useState(false);
   const titulo = useRef(null);
   const primeraVez = useRef(true);
   const temporizador = useRef(null);
@@ -160,16 +159,6 @@ export default function Formulario({ cfg }) {
     setAviso('');
   };
 
-  const copiar = async () => {
-    try {
-      await navigator.clipboard.writeText(textoResumen(d));
-      setCopiado(true);
-      setTimeout(() => setCopiado(false), 2500);
-    } catch {
-      setAviso('No se pudo copiar. Prueba desde otro navegador.');
-    }
-  };
-
   if (!cargado) return <div className="fm fm-cargando" aria-busy="true" />;
   const paso = d.paso;
 
@@ -201,25 +190,15 @@ export default function Formulario({ cfg }) {
 
   /* ---------- Gracias ---------- */
   if (paso > TOTAL) {
-    const local = d.modoEnvio !== 'remoto';
     const nombre = d.contacto.nombre.trim().split(/\s+/)[0] || '';
-    const textoAviso = local ? `${mensajeAviso(d)}\n\n${textoResumen(d)}` : mensajeAviso(d);
     return (
       <div className="fm">
         <Cabecera guardado={false} />
         <main className="fm-main fm-angosto">
           <div className="fm-card fm-gracias">
             <span className="fm-gracias-icono" aria-hidden="true"><Icono d={CHECK} /></span>
-            <h1 ref={titulo} tabIndex={-1}>{local ? 'Falta un último paso' : `¡Listo${nombre ? `, ${nombre}` : ''}!`}</h1>
-            {local ? (
-              <p>Tus respuestas quedaron guardadas solo en este celular. Toca el botón para mandárselas a Miguel por WhatsApp; así se prepara para tu reunión.</p>
-            ) : (
-              <p>Recibí tu formulario. Voy a revisar tus respuestas antes de la reunión para que aprovechemos la hora completa.</p>
-            )}
-            <a className="fm-btn fm-btn-grande" href={waLink(textoAviso)} target="_blank" rel="noopener noreferrer">
-              {local ? 'Enviar mis respuestas a Miguel' : 'Avisar a Miguel'}
-              <Icono d={FLECHA_DER} />
-            </a>
+            <h1 ref={titulo} tabIndex={-1}>{`¡Listo${nombre ? `, ${nombre}` : ''}!`}</h1>
+            <p>Recibí tu formulario. Voy a revisar tus respuestas antes de la reunión para que aprovechemos la hora completa.</p>
 
             <div className="fm-facturas">
               <h2>Para la reunión</h2>
@@ -235,7 +214,6 @@ export default function Formulario({ cfg }) {
               </ol>
             </div>
             <div className="fm-acciones-finales">
-              <button type="button" className="fm-link" onClick={copiar}>{copiado ? '¡Copiado!' : 'Copiar mis respuestas'}</button>
               <button type="button" className="fm-link" onClick={() => irA(TOTAL)}>Revisar mis respuestas</button>
               <button type="button" className="fm-link" onClick={reiniciar}>Llenar otro formulario</button>
             </div>
@@ -313,7 +291,7 @@ export default function Formulario({ cfg }) {
           </form>
 
           {esUltimo && (
-            <p className="fm-pie-nota">Por ahora tus respuestas se guardan en este celular y se las mandas a Miguel por WhatsApp en el paso siguiente.</p>
+            <p className="fm-pie-nota">Al enviar, Miguel recibe tus respuestas y las revisa antes de la reunión.</p>
           )}
           <button type="button" className="fm-link fm-guardar" onClick={guardarYSalir}>Guardar y seguir después</button>
         </div>

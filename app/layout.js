@@ -1,5 +1,6 @@
 import { Oswald, Inter } from 'next/font/google';
 import './globals.css';
+import { ENDPOINT_RESPUESTAS } from './config';
 
 const oswald = Oswald({ subsets: ['latin'], weight: ['500', '700'], variable: '--f-titulo' });
 const inter = Inter({ subsets: ['latin'], variable: '--f-texto' });
@@ -9,6 +10,9 @@ export const metadata = {
   description: 'En 1 hora por Meet revisamos tus números, calculamos tu tarifa mínima y sales con un plan de 30 días.',
 };
 // Política de contenido (solo en producción; el modo desarrollo necesita eval y websockets).
+// La dirección que recibe las respuestas (config.js) es la única, además de la propia página, a la que se permite conectar.
+let ORIGEN_RESPUESTAS = '';
+try { ORIGEN_RESPUESTAS = ENDPOINT_RESPUESTAS ? new URL(ENDPOINT_RESPUESTAS).origin : ''; } catch { ORIGEN_RESPUESTAS = ''; }
 // Si más adelante se agrega Meta Pixel o Google Analytics, hay que autorizar sus dominios aquí.
 const CSP = [
   "default-src 'self'",
@@ -16,7 +20,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self' https://script.google.com https://script.googleusercontent.com",
+  `connect-src 'self' ${ORIGEN_RESPUESTAS}`.trim(),
   "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
