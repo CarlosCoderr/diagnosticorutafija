@@ -16,7 +16,6 @@ export function validarPaso(id, d) {
     if (!enRango(p.dinero, 10000000) || p.dinero === '') e['partida.dinero'] = 'Escribe solo números: cuánto dinero tienes hoy para esto. Si no tienes, pon 0.';
     if (!enRango(p.inicial, 10000000) || p.inicial === '') e['partida.inicial'] = 'Escribe solo números: cuánto puedes poner de inicial. Si no tienes, pon 0.';
     else if (enRango(p.dinero, 10000000) && p.dinero !== '' && num(p.inicial) > num(p.dinero)) e['partida.inicial'] = `La inicial no puede ser más que el dinero con el que cuentas hoy (${soles(num(p.dinero))}).`;
-    if (p.retiro !== '' && !enRango(p.retiro, 1000000)) e['partida.retiro'] = 'Escribe solo números, o déjalo vacío.';
   }
   if (id === 'unidad') {
     const u = d.unidad;

@@ -61,7 +61,7 @@ export function estadoInicial() {
     paso: 0, // 0 = bienvenida, 1 a 6 = pasos, 7 = gracias
     maxPaso: 0,
     contacto: { nombre: '', whatsapp: '', zona: '', zonaOtra: '', acepto: false },
-    partida: { situacion: '', conoce: '', plazo: '', dinero: '', inicial: '', retiro: '' },
+    partida: { situacion: '', conoce: '', plazo: '', dinero: '', inicial: '' },
     unidad: { carga: '', tipo: '', precio: '', pago: '', cuota: '' },
     cliente: { compromiso: '', servicios: '', tarifa: '' },
     semaforo: { MI01: '', MI05: '', MI07: '', MI11: '', MI13: '' },

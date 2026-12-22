@@ -16,7 +16,6 @@ function Partida({ d, set, err }) {
       <Opciones req ruta="partida.plazo" valor={p.plazo} set={set} err={err} label="¿En qué plazo piensas comprar?" lista={PLAZO} />
       <Texto req filtro="decimal" ruta="partida.dinero" valor={p.dinero} set={set} err={err} modo="decimal" prefijo="S/" label="¿Con cuánto dinero cuentas hoy para esto?" ayuda="Solo números. Si no tienes, escribe 0." />
       <Texto req filtro="decimal" ruta="partida.inicial" valor={p.inicial} set={set} err={err} modo="decimal" prefijo="S/" label="¿Cuánto puedes poner de inicial?" ayuda="Solo números." />
-      <Texto filtro="decimal" ruta="partida.retiro" valor={p.retiro} set={set} err={err} modo="decimal" prefijo="S/" label="¿Cuánto necesitas retirar al mes para tu casa? (opcional)" ayuda="Solo números." />
     </>
   );
 }
