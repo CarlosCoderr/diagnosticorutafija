@@ -144,12 +144,6 @@ export default function Formulario({ cfg }) {
     irA(d.paso + 1);
   };
 
-  const guardarYSalir = () => {
-    setAviso(guardar(d)
-      ? 'Listo. Tu avance quedó guardado en este celular. Para seguir, abre de nuevo este enlace desde el mismo celular.'
-      : 'No pude guardar en este celular. Revisa que el navegador permita guardar datos.');
-  };
-
   const reiniciar = () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
     setD(estadoInicial());
@@ -293,7 +287,6 @@ export default function Formulario({ cfg }) {
           {esUltimo && (
             <p className="fm-pie-nota">Al enviar, Miguel recibe tus respuestas y las revisa antes de la reunión.</p>
           )}
-          <button type="button" className="fm-link fm-guardar" onClick={guardarYSalir}>Guardar y seguir después</button>
         </div>
       </main>
       <Pie />

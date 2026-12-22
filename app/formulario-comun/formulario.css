@@ -175,7 +175,6 @@
 .fm-resumen-errores { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: 1.5rem !important; padding: .85rem 1rem; background: #FEF3F2; border-radius: 0; font-weight: 500; font-size: .95rem; color: var(--rojo); }
 .fm-nota { margin: 0 0 1.25rem !important; padding: .8rem 1rem; background: var(--azul-tinte); border-radius: 0; font-size: .95rem; color: var(--noche); }
 .fm-pie-nota { margin-top: 1.25rem !important; font-size: .9rem; color: #5F6F7C; }
-.fm-guardar { display: inline-block; margin-top: 1.5rem; font-size: .925rem; }
 
 /* ---------- Navegación entre pasos ---------- */
 .fm-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; }
@@ -218,8 +217,7 @@
     background: #fff; border-top: 1px solid #E3E8EC; border-radius: 0;
   }
   .fm-nav .fm-btn:last-child { min-width: 0; flex: 1; }
-  .fm-guardar { margin-top: 1.5rem; }
-}
+  }
 @media (max-width: 380px) { .fm-nav .fm-btn-sec { padding-inline: .8rem; } .fm-nav .fm-btn-sec .fm-icono { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
