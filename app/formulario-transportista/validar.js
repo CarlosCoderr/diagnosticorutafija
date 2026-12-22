@@ -68,8 +68,7 @@ export function validarPaso(id, d) {
   }
   if (id === 'palabras') {
     if (d.palabras.g1.trim().length < 5) e['palabras.g1'] = 'Cuéntame con tus palabras, aunque sea en una frase.';
-    // g2 y g3 son opcionales: solo se limita el largo
-    ['g1', 'g2', 'g3'].forEach((k) => { if (d.palabras[k].length > 1000) e[`palabras.${k}`] = 'Es muy largo. Resúmelo en pocas líneas (máximo 1000 caracteres).'; });
+    ['g1'].forEach((k) => { if (d.palabras[k].length > 1000) e[`palabras.${k}`] = 'Es muy largo. Resúmelo en pocas líneas (máximo 1000 caracteres).'; });
   }
   return e;
 }

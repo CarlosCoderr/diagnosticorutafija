@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './formulario.css';
+import { EXIGIR_CAMPOS } from './modo';
 import { Icono, CHECK, ALERTA, INFO, RELOJ, DISCO, PREGUNTA, FLECHA_DER, FLECHA_IZQ } from './campos';
 
 const LOGO = '/ruta-fija-logo.png?v=4';
@@ -122,7 +123,7 @@ export default function Formulario({ cfg }) {
   const mostrarErrores = (e) => { setErr(e); enfocarPrimerError(); };
 
   const enviarTodo = async () => {
-    const malo = primerPasoInvalido(cfg, d);
+    const malo = EXIGIR_CAMPOS ? primerPasoInvalido(cfg, d) : null;
     if (malo) {
       irA(malo.paso);
       setTimeout(() => mostrarErrores(malo.errores), 80);
@@ -138,7 +139,7 @@ export default function Formulario({ cfg }) {
 
   const siguiente = () => {
     if (d.paso === 0) return irA(1);
-    const e = validarPaso(PASOS[d.paso - 1].id, d);
+    const e = EXIGIR_CAMPOS ? validarPaso(PASOS[d.paso - 1].id, d) : {};
     if (Object.keys(e).length) return mostrarErrores(e);
     if (d.paso === TOTAL) return enviarTodo();
     irA(d.paso + 1);

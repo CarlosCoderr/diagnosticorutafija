@@ -67,8 +67,7 @@ export function textoResumen(d) {
     `Cliente fijo: ${f.cliente_fijo}`, '',
     'SEMÁFORO (5 preguntas)',
     ...PREGUNTAS.map((p) => `  ${p.id} ${p.texto} → ${f[p.id]}`), '',
-    `Le preocupa: ${f.le_preocupa}`, `Quiere lograr: ${f.quiere_lograr || '—'}`,
-    `Pregunta para Miguel: ${f.pregunta_para_miguel || '—'}`,
+    `Le preocupa: ${f.le_preocupa}`,
   ];
   return L.join('\n');
 }

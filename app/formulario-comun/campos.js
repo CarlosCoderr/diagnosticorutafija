@@ -1,4 +1,5 @@
 'use client';
+import { EXIGIR_CAMPOS } from './modo';
 const NS = 'ns'; // valor interno de «No sé»; es el mismo que exportan los datos de cada formulario
 
 /* Íconos dibujados en un solo trazo (24x24) */
@@ -42,7 +43,7 @@ function Bloque({ id, label, ayuda, error, grupo, req, children }) {
   const ayudaId = ayuda ? `${id}-ayuda` : undefined;
   const errId = error ? `${id}-err` : undefined;
   const describedby = [ayudaId, errId].filter(Boolean).join(' ') || undefined;
-  const marca = req ? <><span className="fm-req" aria-hidden="true"> *</span><span className="fm-sr"> (obligatorio)</span></> : null;
+  const marca = req && EXIGIR_CAMPOS ? <><span className="fm-req" aria-hidden="true"> *</span><span className="fm-sr"> (obligatorio)</span></> : null;
   return (
     <div className="fm-campo">
       {grupo
@@ -65,14 +66,14 @@ export function Texto({ ruta, valor, set, err, label, ayuda, modo, auto, tipo = 
     <Bloque id={id} label={label} ayuda={ayuda} error={error} req={req}>
       {(describedby) => (
         <>
-          <div className={`fm-grupo ${prefijo ? 'con-prefijo' : ''} ${sufijo ? 'con-sufijo' : ''}`}>
+          <div className={`fm-grupo ${prefijo ? 'con-prefijo' : ''} ${prefijo && prefijo.length > 2 ? 'es-tel' : ''} ${sufijo ? 'con-sufijo' : ''}`}>
             {prefijo && <span className="fm-afijo fm-prefijo" aria-hidden="true">{prefijo}</span>}
             <input
               id={id} name={ruta} type={tipo} inputMode={modo} autoComplete={auto || 'off'} maxLength={maxLength}
               value={esNS ? '' : valor} disabled={esNS}
               placeholder={esNS ? 'No sé' : placeholder}
               onChange={(e) => set(ruta, limpiar(e.target.value))}
-              aria-required={req ? 'true' : undefined}
+              aria-required={req && EXIGIR_CAMPOS ? 'true' : undefined}
               aria-invalid={error ? 'true' : undefined} aria-describedby={describedby}
             />
             {sufijo && <span className="fm-afijo fm-sufijo" aria-hidden="true">{sufijo}</span>}
@@ -97,7 +98,7 @@ export function Area({ ruta, valor, set, err, label, ayuda, placeholder, maxLeng
         <textarea
           id={id} name={ruta} rows={4} maxLength={maxLength ? maxLength + 200 : undefined} value={valor} placeholder={placeholder}
           onChange={(e) => set(ruta, e.target.value)}
-          aria-required={req ? 'true' : undefined}
+          aria-required={req && EXIGIR_CAMPOS ? 'true' : undefined}
           aria-invalid={error ? 'true' : undefined} aria-describedby={describedby}
         />
       )}
@@ -113,7 +114,7 @@ export function Lista({ ruta, valor, set, err, label, ayuda, opciones, auto, req
       {(describedby) => (
         <div className="fm-grupo fm-select">
           <select id={id} name={ruta} value={valor} autoComplete={auto} onChange={(e) => set(ruta, e.target.value)}
-            aria-required={req ? 'true' : undefined}
+            aria-required={req && EXIGIR_CAMPOS ? 'true' : undefined}
             aria-invalid={error ? 'true' : undefined} aria-describedby={describedby}>
             <option value="">Elige una opción</option>
             {opciones.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -132,7 +133,7 @@ export function Opciones({ ruta, valor, set, err, label, ayuda, lista, variante 
     <Bloque id={id} label={label} ayuda={ayuda} error={error} grupo req={req}>
       {(describedby) => (
         <div className={`fm-opciones fm-${variante}`} role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={describedby || undefined}
-          aria-required={req ? 'true' : undefined} aria-invalid={error ? 'true' : undefined}>
+          aria-required={req && EXIGIR_CAMPOS ? 'true' : undefined} aria-invalid={error ? 'true' : undefined}>
           {lista.map(([k, texto]) => (
             <label key={k} className={`fm-ficha ${valor === k ? 'marcada' : ''}`}>
               <input type="radio" name={ruta} value={k} checked={valor === k} onChange={() => set(ruta, k)} />
@@ -154,9 +155,9 @@ export function Casilla({ ruta, valor, set, err, children, req }) {
     <div className="fm-campo">
       <label className={`fm-casilla ${valor ? 'marcada' : ''}`} htmlFor={id}>
         <input id={id} type="checkbox" name={ruta} checked={valor} onChange={(e) => set(ruta, e.target.checked)}
-          aria-required={req ? 'true' : undefined} aria-invalid={error ? 'true' : undefined} aria-describedby={errId} />
+          aria-required={req && EXIGIR_CAMPOS ? 'true' : undefined} aria-invalid={error ? 'true' : undefined} aria-describedby={errId} />
         <span className="fm-caja" aria-hidden="true"><Icono d={CHECK} /></span>
-        <span>{children}{req && <><span className="fm-req" aria-hidden="true"> *</span><span className="fm-sr"> (obligatorio)</span></>}</span>
+        <span>{children}{req && EXIGIR_CAMPOS && <><span className="fm-req" aria-hidden="true"> *</span><span className="fm-sr"> (obligatorio)</span></>}</span>
       </label>
       {error && <p className="fm-error" id={errId}><Icono d={ALERTA} />{error}</p>}
     </div>

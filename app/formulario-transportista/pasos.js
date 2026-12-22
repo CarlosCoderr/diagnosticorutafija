@@ -7,7 +7,7 @@ export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {
   return (
     <>
       <Texto req filtro="letras" ruta="contacto.nombre" valor={c.nombre} set={set} err={err} label="Nombre completo" ayuda="Solo letras." auto="name" />
-      <Texto req filtro="whatsapp" ruta="contacto.whatsapp" valor={c.whatsapp} set={set} err={err} label="Tu WhatsApp" ayuda="9 números, sin espacios ni signos. Ejemplo: 987654321" tipo="tel" modo="numeric" auto="tel-national" maxLength={9} placeholder="987654321" />
+      <Texto req filtro="whatsapp" ruta="contacto.whatsapp" valor={c.whatsapp} set={set} err={err} label="Tu WhatsApp" prefijo="+51" ayuda="9 números como máximo, sin espacios ni signos. Ejemplo: 987654321" tipo="tel" modo="numeric" auto="tel-national" maxLength={9} placeholder="987654321" />
       <Lista req ruta="contacto.zona" valor={c.zona} set={set} err={err} label={zonaLabel} opciones={ZONAS} />
       {c.zona === OTRA_PROVINCIA && (
         <Texto req filtro="letras" ruta="contacto.zonaOtra" valor={c.zonaOtra} set={set} err={err} label="¿En qué provincia?" />
@@ -82,8 +82,6 @@ export function Palabras({ d, set, err }) {
   return (
     <>
       <Area req maxLength={1000} ruta="palabras.g1" valor={p.g1} set={set} err={err} label="¿Qué es lo que más te preocupa de tu operación hoy?" ayuda="Escríbelo como se lo dirías a un colega." />
-      <Area maxLength={1000} ruta="palabras.g2" valor={p.g2} set={set} err={err} label="¿Qué te gustaría lograr en los próximos 6 meses? (opcional)" />
-      <Area maxLength={1000} ruta="palabras.g3" valor={p.g3} set={set} err={err} label="¿Quieres preguntarle algo a Miguel? (opcional)" />
       {/* Campo trampa: las personas no lo ven; los robots sí lo llenan */}
       <div className="fm-trampa" aria-hidden="true">
         <label>No llenes este campo <input type="text" tabIndex={-1} autoComplete="off" value={d.web} onChange={(e) => set('web', e.target.value)} /></label>

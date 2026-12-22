@@ -65,7 +65,6 @@ export function textoResumen(d) {
     `Servicios al mes esperados: ${f.servicios_mes_esperados} · Tarifa esperada: ${s(f.tarifa_esperada)}`, '',
     'SEMÁFORO (5 preguntas)',
     ...PREGUNTAS.map((p) => `  ${p.id} ${p.texto} → ${f[p.id]}`), '',
-    `Le preocupa: ${f.le_preocupa}`, `Quiere lograr: ${f.quiere_lograr || '—'}`,
-    `Pregunta para Miguel: ${f.pregunta_para_miguel || '—'}`,
+    `Le preocupa: ${f.le_preocupa}`,
   ].join('\n');
 }

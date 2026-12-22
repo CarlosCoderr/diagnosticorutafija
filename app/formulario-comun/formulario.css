@@ -131,6 +131,7 @@
 .fm-prefijo { left: 1rem; }
 .fm-sufijo { right: 1rem; font-weight: 400; font-size: .95rem; }
 .fm-grupo.con-prefijo input { padding-left: 2.75rem; }
+.fm-grupo.con-prefijo.es-tel input { padding-left: 3.5rem; }
 .fm-grupo.con-sufijo input { padding-right: 6rem; }
 
 .fm-ns { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: .4rem; margin-top: .65rem; padding: .45rem .9rem; min-height: 40px; border: 1px solid var(--azul); border-radius: 0; color: var(--azul); font-weight: 500; font-size: .925rem; cursor: pointer; transition: background-color .2s, color .2s; }
