@@ -38,7 +38,7 @@ No debe parecer la página de una empresa de camiones: es el diagnóstico de una
 
 ## Evidence on Hand
 
-Texto aprobado: `../02 ENTREGABLES/07 Landing Diagnostico Ruta Fija - copy.md`. Guion del video: `08 VSL ... guion.md` (video sin grabar). Sin fotos, sin testimonios reales, sin capturas. No fabricar ninguno fuera de los ejemplos rotulados.
+Texto aprobado: `COPY-LANDING.md` (espejo de la página publicada). Guion del video: `08 VSL ... guion.md` (video sin grabar). Sin fotos, sin testimonios reales, sin capturas. No fabricar ninguno fuera de los ejemplos rotulados.
 
 ## Product Principles
 

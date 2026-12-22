@@ -119,11 +119,12 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 *(pasos a la izquierda, ilustración de reunión a la derecha)*
 
 - **H2:** Así se hace (sin quitarte semanas)
-  1. **Haz clic en el botón «Quiero mi diagnóstico».** Te lleva directo a WhatsApp y separas tu cupo.
-  2. **Llenas un formulario corto** (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.
-  3. **Nos vemos 1 hora por Meet.** Ya revisé tu caso antes y calculamos en vivo.
-  4. **Te llevas tu hoja y tu informe de 2 páginas** listos para ejecutar.
-- **Tip:** ten a la mano facturas, guías o estados de cuenta del último mes.
+  1. **Haz clic en «Quiero mi diagnóstico».** Te lleva a WhatsApp, resolvemos tus dudas y eliges el día y la hora.
+  2. **Pagas S/ 300** por Yape o transferencia y llenas un formulario corto (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.
+  3. **Confirmo tu pago** y tu espacio queda reservado. Te mando el enlace de Meet.
+  4. **Nos vemos 1 hora por Meet.** Ya revisé tu caso antes y calculamos en vivo.
+  5. **Te llevas tu hoja y tu informe de 2 páginas** listos para ejecutar.
+- **Tip:** no tienes que enviarme documentos antes. En la reunión te pediré ver tus facturas o tu estado de cuenta del último mes.
 - **Botón:** QUIERO MI DIAGNÓSTICO →
 - *Micro-línea:* Diagnóstico 1 a 1 por Meet con Miguel Chinchay · S/ 300 pago único
 - *Alt de la imagen:* Revisión de la hoja de rentabilidad en laptop junto a un camión frigorífico en el andén
