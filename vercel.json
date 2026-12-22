@@ -1,0 +1,5 @@
+{
+  "headers": [
+    { "source": "/flujo-k7x2m9q4/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+  ]
+}
