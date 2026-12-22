@@ -16,7 +16,7 @@ Transportistas de 35 a 48 años con 1 a 3 camiones de carga refrigerada, congela
 
 ## Product Purpose
 
-Vender el Diagnóstico Ruta Fija: 1 hora 1 a 1 por Meet con Miguel Chinchay, S/ 300 (precio a probar), pago único. La acción es escribir por WhatsApp.
+Vender el Diagnóstico Ruta Fija: 1 hora 1 a 1 por Meet con Miguel Chinchay, S/ 300, pago único. La acción es escribir por WhatsApp.
 
 ## Positioning
 
