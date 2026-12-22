@@ -1,13 +1,13 @@
 import { NS, SITUACION, CONOCE, PLAZO, CARGAS, UNIDADES, PAGO, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from '../formulario-transportista/validar';
-import { ENDPOINT, waLink } from '../formulario-transportista/enviar';
+import { waLink } from '../formulario-transportista/enviar';
 
-export { ENDPOINT, waLink };
+export { waLink };
 
 const et = (lista, v) => (lista.find(([k]) => k === v) || [])[1] || '—';
 const monto = (v) => (v === NS ? 'No sé' : v === '' || v == null ? '' : num(v));
 
-// Una fila plana: es lo que recibe la hoja de Google (pestaña «Respuestas inversor»)
+// Una fila plana, en el mismo orden que la pestaña «Respuestas inversor» del Excel
 export function carga(d) {
   const c = d.contacto, p = d.partida, u = d.unidad, k = d.cliente;
   return {
@@ -44,13 +44,7 @@ export function carga(d) {
 
 export async function enviar(d) {
   if (d.web) return { ok: true, modo: 'remoto' }; // robot: se finge éxito y no se guarda nada
-  if (!ENDPOINT) return { ok: true, modo: 'local' };
-  try {
-    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(carga(d)) });
-    return { ok: true, modo: 'remoto' };
-  } catch {
-    return { ok: false, modo: 'remoto' };
-  }
+  return { ok: true, modo: 'local' };
 }
 
 const quien = (d) => d.contacto.nombre.trim() || 'una persona interesada';

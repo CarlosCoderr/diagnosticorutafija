@@ -2,10 +2,8 @@ import { WHATSAPP } from '../config';
 import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from './validar';
 
-// Las respuestas viajan a una hoja de Google (Apps Script). Pasos en FORMULARIO-GOOGLE-SHEETS.md.
-// Mientras NEXT_PUBLIC_FORM_ENDPOINT esté vacío, las respuestas se quedan en el celular del cliente
-// y él se las manda a Miguel por WhatsApp desde la pantalla final.
-export const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
+// Sin servidor: las respuestas se quedan en el celular del cliente y él se las manda a Miguel
+// por WhatsApp desde la pantalla final. Miguel las pasa a la hoja de cálculo de respuestas.
 
 const et = (lista, v) => (lista.find(([k]) => k === v) || [])[1] || '—';
 const monto = (v) => (v === NS ? 'No sé' : v === '' || v == null ? '—' : String(num(v)));
@@ -44,14 +42,7 @@ export function carga(d) {
 
 export async function enviar(d) {
   if (d.web) return { ok: true, modo: 'remoto' }; // robot: se finge éxito y no se guarda nada
-  if (!ENDPOINT) return { ok: true, modo: 'local' };
-  try {
-    // Apps Script no responde al navegador con permisos de lectura; text/plain evita la consulta previa (CORS).
-    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(carga(d)) });
-    return { ok: true, modo: 'remoto' };
-  } catch {
-    return { ok: false, modo: 'remoto' };
-  }
+  return { ok: true, modo: 'local' };
 }
 
 export const waLink = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;

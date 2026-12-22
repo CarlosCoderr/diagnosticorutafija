@@ -41,7 +41,7 @@ function Pie() {
 /* Formulario por pasos. Sirve para el del transportista y el del inversor: cada uno le pasa su «cfg»
    (pasos, preguntas, validación, envío y textos). 0 = bienvenida, 1..TOTAL = pasos, TOTAL + 1 = gracias. */
 export default function Formulario({ cfg }) {
-  const { pasos: PASOS, storageKey: STORAGE_KEY, estadoInicial, validarPaso, componentes: COMPONENTES, enviar, endpoint: ENDPOINT, textoResumen, waLink, mensajeAviso, hero, extra } = cfg;
+  const { pasos: PASOS, storageKey: STORAGE_KEY, estadoInicial, validarPaso, componentes: COMPONENTES, enviar, textoResumen, waLink, mensajeAviso, hero, extra } = cfg;
   const TOTAL = PASOS.length;
   const [d, setD] = useState(estadoInicial);
   const [cargado, setCargado] = useState(false);
@@ -311,7 +311,7 @@ export default function Formulario({ cfg }) {
             </div>
           </form>
 
-          {esUltimo && !ENDPOINT && (
+          {esUltimo && (
             <p className="fm-pie-nota">Por ahora tus respuestas se guardan en este celular y se las mandas a Miguel por WhatsApp en el paso siguiente.</p>
           )}
           <button type="button" className="fm-link fm-guardar" onClick={guardarYSalir}>Guardar y seguir después</button>
