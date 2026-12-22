@@ -1,5 +1,5 @@
 // Formulario corto del Diagnóstico Ruta Fija.
-// Fuente de las preguntas: 03 KIT DIAGNÓSTICO/02_FORMULARIO_TRANSPORTISTA.md (F1 a F22).
+// Fuente de las preguntas: 03 KIT DIAGNÓSTICO/2 Formularios/02_FORMULARIO_TRANSPORTISTA.md (F1 a F22).
 // Cada paso trae «paraQue»: la frase en primera persona que explica por qué se pregunta.
 
 export const STORAGE_KEY = 'rf-formulario-v3';

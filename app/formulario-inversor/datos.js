@@ -1,5 +1,5 @@
 // Formulario corto del inversor (quien aún no tiene camión o quiere comprar otro).
-// Fuente: 03 KIT DIAGNÓSTICO/03_FORMULARIO_INVERSOR.md y 07_SEMAFORO_INVERSOR.md.
+// Fuente: 03 KIT DIAGNÓSTICO/2 Formularios/03_FORMULARIO_INVERSOR.md y 3 Calculos y lecturas/07_SEMAFORO_INVERSOR.md.
 export { NS, ZONAS, OTRA_PROVINCIA, RESPUESTAS } from '../formulario-transportista/datos';
 
 export const STORAGE_KEY = 'rf-formulario-inversor-v1';
