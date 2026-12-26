@@ -1,5 +1,5 @@
 import { WHATSAPP, ENDPOINT_RESPUESTAS } from '../config';
-import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
+import { NS, CAMIONES, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from './validar';
 
 // Sin servidor: las respuestas se quedan en el celular del cliente y él se las manda a Miguel
@@ -19,11 +19,11 @@ export function carga(d) {
     consentimiento: c.acepto ? 'Sí' : 'No',
     camiones: et(CAMIONES, d.operacion.camiones),
     camion: d.operacion.camion.trim(),
-    carga: et(CARGAS, d.operacion.carga),
+    carga: d.operacion.carga.trim(),
     quien_maneja: et(QUIEN, d.operacion.quien),
     servicios_mes: num(d.operacion.servicios),
     ruta: d.servicio.ruta.trim(),
-    km: num(d.servicio.km),
+    km: d.servicio.km === NS ? 'No sé' : d.servicio.km === '' ? '—' : num(d.servicio.km),
     tarifa_sin_igv: num(d.servicio.tarifa),
     cree_que_le_queda: d.servicio.libre === NS ? 'No sé' : num(d.servicio.libre),
     situacion_camion: et(SITUACION, d.clave.situacion),

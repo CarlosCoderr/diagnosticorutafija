@@ -2,7 +2,7 @@
 // Fuente de las preguntas: 03 KIT DIAGNÓSTICO/2 Formularios/02_FORMULARIO_TRANSPORTISTA.md (F1 a F20; F21 y F22 se quitaron el 22/12/2026).
 // Cada paso trae «paraQue»: la frase en primera persona que explica por qué se pregunta.
 
-export const STORAGE_KEY = 'rf-formulario-v4';
+export const STORAGE_KEY = 'rf-formulario-v5';
 export const NS = 'ns'; // valor interno de «No sé»
 
 export const PASOS = [
@@ -39,7 +39,6 @@ export const ZONAS = [
 export const OTRA_PROVINCIA = 'Otra provincia';
 
 export const CAMIONES = [['1', '1 camión'], ['2', '2 camiones'], ['3', '3 camiones'], ['mas', 'Más de 3']];
-export const CARGAS = [['refrigerada', 'Refrigerada'], ['congelada', 'Congelada'], ['seca', 'Seca'], ['mixta', 'Mixta']];
 export const QUIEN = [['yo', 'Yo mismo'], ['fijo', 'Chofer fijo'], ['eventual', 'Chofer eventual (le pago por viaje)']];
 export const CLIENTE = [
   ['escrito', 'Sí, con contrato o acuerdo por escrito'],

@@ -1,6 +1,6 @@
 'use client';
 import { Texto, Area, Lista, Opciones, Casilla } from '../formulario-comun/campos';
-import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
+import { ZONAS, OTRA_PROVINCIA, CAMIONES, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
 
 export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {
   const c = d.contacto;
@@ -28,7 +28,7 @@ function Operacion({ d, set, err }) {
         <p className="fm-aviso">El diagnóstico está pensado para 1 a 3 camiones. Responde pensando en tu camión principal; los demás los vemos juntos en la reunión.</p>
       )}
       <Texto req filtro="ruta" ruta="operacion.camion" valor={o.camion} set={set} err={err} label="¿Qué camión es el principal y de qué año?" ayuda="Ejemplo: Hino frigorífico 5 TM, 2019" maxLength={80} />
-      <Opciones req ruta="operacion.carga" valor={o.carga} set={set} err={err} label="¿Qué carga mueve tu camión principal?" lista={CARGAS} />
+      <Texto req filtro="ruta" ruta="operacion.carga" valor={o.carga} set={set} err={err} label="¿Qué carga mueve tu camión principal?" ayuda="Ejemplo: pollo refrigerado, abarrotes, fruta" maxLength={80} />
       <Opciones req ruta="operacion.quien" valor={o.quien} set={set} err={err} label="¿Quién lo maneja?" lista={QUIEN} variante="columna" />
       <Texto req filtro="entero2" ruta="operacion.servicios" valor={o.servicios} set={set} err={err} label="¿Cuántos servicios hizo ese camión el último mes?" ayuda="Solo números. Cuenta cada vez que salió a trabajar de verdad." modo="numeric" sufijo="servicios" maxLength={2} />
     </>
@@ -41,7 +41,7 @@ function Servicio({ d, set, err }) {
     <>
       <p className="fm-intro">Piensa en el servicio que más repites con tu camión principal.</p>
       <Texto req filtro="ruta" ruta="servicio.ruta" valor={s.ruta} set={set} err={err} label="¿Cuál es la ruta?" ayuda="Ejemplo: Lima – Huaral, ida y vuelta" maxLength={120} />
-      <Texto req filtro="entero4" ruta="servicio.km" valor={s.km} set={set} err={err} label="¿Cuántos kilómetros son en total, contando el regreso?" ayuda="Solo números, aproximado. Ejemplo: 180" modo="numeric" sufijo="km" maxLength={4} />
+      <Texto filtro="entero4" ruta="servicio.km" valor={s.km} set={set} err={err} ns label="¿Cuántos kilómetros son en total, contando el regreso? (opcional)" ayuda="Solo números, aproximado. Ejemplo: 180" modo="numeric" sufijo="km" maxLength={4} />
       <Texto req filtro="decimal" ruta="servicio.tarifa" valor={s.tarifa} set={set} err={err} label="¿Cuánto cobras por ese servicio?" ayuda="Solo números, sin IGV. Ejemplo: 900" modo="decimal" prefijo="S/" />
       <Texto
         req filtro="decimal" ruta="servicio.libre" valor={s.libre} set={set} err={err} ns modo="decimal" prefijo="S/"

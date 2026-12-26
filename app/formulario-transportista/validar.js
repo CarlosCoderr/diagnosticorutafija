@@ -34,14 +34,14 @@ export function validarPaso(id, d) {
     const o = d.operacion;
     if (!o.camiones) e['operacion.camiones'] = 'Elige cuántos camiones tienes.';
     if (o.camion.trim().length < 3) e['operacion.camion'] = 'Escribe qué camión es y de qué año.';
-    if (!o.carga) e['operacion.carga'] = 'Elige qué carga mueve tu camión principal.';
+    if (o.carga.trim().length < 3) e['operacion.carga'] = 'Escribe qué carga mueve tu camión principal.';
     if (!o.quien) e['operacion.quien'] = 'Elige quién lo maneja.';
     if (!/^\d{1,2}$/.test(o.servicios)) e['operacion.servicios'] = 'Escribe solo números: cuántos servicios hizo el último mes (de 0 a 99). Si no salió, pon 0.';
   }
   if (id === 'servicio') {
     const s = d.servicio;
     if (s.ruta.trim().length < 3 || s.ruta.length > 120) e['servicio.ruta'] = 'Escribe la ruta. Ejemplo: Lima – Huaral, ida y vuelta (máximo 120 caracteres).';
-    if (!/^\d{1,4}$/.test(s.km) || Number(s.km) < 1 || Number(s.km) > 5000) e['servicio.km'] = 'Escribe solo números, contando el regreso (de 1 a 5000). Ejemplo: 180.';
+    if (s.km !== '' && s.km !== NS && !(/^\d{1,4}$/.test(s.km) && Number(s.km) >= 1 && Number(s.km) <= 5000)) e['servicio.km'] = 'Escribe solo números, contando el regreso (de 1 a 5000), o marca «No sé».';
     const tarifa = num(s.tarifa);
     if (!(tarifa > 0 && tarifa <= 100000)) e['servicio.tarifa'] = 'Escribe cuánto cobras por ese servicio, sin IGV. Ejemplo: 900.';
     if (s.libre === '') e['servicio.libre'] = 'Escribe un monto aproximado o marca «No sé».';
