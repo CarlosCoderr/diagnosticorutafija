@@ -2,7 +2,7 @@
 // Fuente de las preguntas: 03 KIT DIAGNÓSTICO/2 Formularios/02_FORMULARIO_TRANSPORTISTA.md (versión de 14 preguntas).
 // Cada paso trae «paraQue»: la frase en primera persona que explica por qué se pregunta.
 
-export const STORAGE_KEY = 'rf-formulario-v8';
+export const STORAGE_KEY = 'rf-formulario-v10';
 export const NS = 'ns'; // valor interno de «No sé»
 
 export const PASOS = [
@@ -47,7 +47,7 @@ export function estadoInicial() {
     paso: 0, // 0 = bienvenida, 1 a 4 = pasos, 5 = gracias
     maxPaso: 0,
     contacto: { nombre: '', whatsapp: '', zona: '', zonaOtra: '', acepto: false },
-    operacion: { camiones: '', capacidad: '', anio: '', carga: '', servicios: '' },
+    operacion: { camiones: '', camion: '', capacidad: '', carga: '', servicios: '' },
     servicio: { ruta: '', tarifa: '', libre: '' },
     clave: { situacion: '', cliente: '' },
     palabras: { g1: '' },

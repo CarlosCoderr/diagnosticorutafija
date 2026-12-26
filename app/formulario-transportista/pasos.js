@@ -27,8 +27,8 @@ function Operacion({ d, set, err }) {
       {o.camiones === 'mas' && (
         <p className="fm-aviso">El diagnóstico está pensado para 1 a 3 camiones. Responde pensando en tu camión principal; los demás los vemos juntos en la reunión.</p>
       )}
+      <Texto req filtro="ruta" ruta="operacion.camion" valor={o.camion} set={set} err={err} label="¿Qué camión es el principal y de qué año?" ayuda="Ejemplo: Hino frigorífico, 2019" maxLength={60} />
       <Texto req filtro="decimal" ruta="operacion.capacidad" valor={o.capacidad} set={set} err={err} modo="decimal" sufijo="toneladas" label="¿Cuál es la capacidad de carga de tu camión principal?" ayuda="Solo números. Ejemplo: 5" maxLength={4} />
-      <Texto req filtro="entero4" ruta="operacion.anio" valor={o.anio} set={set} err={err} modo="numeric" label="¿De qué año es ese camión?" ayuda="Ejemplo: 2019" maxLength={4} />
       <Texto req filtro="ruta" ruta="operacion.carga" valor={o.carga} set={set} err={err} label="¿Qué carga mueve tu camión principal?" ayuda="Ejemplo: pollo refrigerado, abarrotes, fruta" maxLength={80} />
       <Texto req filtro="entero2" ruta="operacion.servicios" valor={o.servicios} set={set} err={err} label="¿Cuántos servicios hizo ese camión el último mes?" ayuda="Solo números. Cuenta cada vez que salió a trabajar de verdad." modo="numeric" sufijo="servicios" maxLength={2} />
     </>

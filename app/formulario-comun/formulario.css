@@ -58,7 +58,7 @@
 .fm-btn:hover:not(:disabled) .fm-icono { transform: translateX(4px); }
 .fm-btn:active:not(:disabled) { transform: none; box-shadow: none; }
 .fm-btn:disabled { opacity: .6; cursor: progress; }
-.fm-btn-grande { width: min(100%, 400px); min-height: 60px; font-size: 1.3rem; }
+.fm-btn-grande { width: min(100%, 400px); min-height: 60px; font-size: 2rem; }
 .fm-btn-sec { background: transparent; color: var(--noche); box-shadow: inset 0 0 0 1px #9AA9B5; }
 .fm-btn-sec:hover:not(:disabled) { background: var(--hielo); box-shadow: inset 0 0 0 1px var(--acero); }
 .fm-btn-sec:first-child:hover:not(:disabled) .fm-icono { transform: translateX(-4px); }
@@ -208,7 +208,7 @@
   .fm-card { padding: 1.5rem 1.25rem; border-radius: 0; }
   .fm-hero-lista { gap: .9rem; }
   .fm-btn { font-size: 1.1rem; min-height: 52px; padding-inline: 1.1rem; }
-  .fm-btn-grande { font-size: 1.2rem; }
+  .fm-btn-grande { font-size: 2rem; }
   /* En el celular el aviso de guardado queda solo como ícono, para no chocar con el logo */
   .fm-guardado-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* Botones siempre a la mano del pulgar */

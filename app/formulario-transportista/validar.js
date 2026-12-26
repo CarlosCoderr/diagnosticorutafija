@@ -31,8 +31,9 @@ export function validarPaso(id, d) {
   if (id === 'operacion') {
     const o = d.operacion;
     if (!o.camiones) e['operacion.camiones'] = 'Elige cuántos camiones tienes.';
+    const anio = Number((o.camion.match(/\b(19[7-9]\d|20\d\d)\b/) || [])[1]);
+    if (o.camion.trim().length < 8 || !anio || anio > new Date().getFullYear() + 1) e['operacion.camion'] = 'Escribe el camión y su año. Ejemplo: Hino frigorífico, 2019.';
     if (!(num(o.capacidad) > 0 && num(o.capacidad) <= 40)) e['operacion.capacidad'] = 'Escribe la capacidad en toneladas. Ejemplo: 5.';
-    if (!(/^\d{4}$/.test(o.anio) && Number(o.anio) >= 1970 && Number(o.anio) <= new Date().getFullYear() + 1)) e['operacion.anio'] = 'Escribe el año con 4 números. Ejemplo: 2019.';
     if (o.carga.trim().length < 3) e['operacion.carga'] = 'Escribe qué carga mueve tu camión principal.';
     if (!/^\d{1,2}$/.test(o.servicios)) e['operacion.servicios'] = 'Escribe solo números: cuántos servicios hizo el último mes (de 0 a 99). Si no salió, pon 0.';
   }

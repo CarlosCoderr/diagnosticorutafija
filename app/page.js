@@ -31,12 +31,14 @@ const reglas = [
   ['Prevenir, no apagar incendios.', 'Mantenimiento, frío y la cuenta de cada viaje.'],
 ];
 
+const estados = { verde: 'Bien', ambar: 'A medias', rojo: 'Urgente' };
+
 const etapas = [
-  ['Costos y rentabilidad', '#1F7A4D', '¿Sabes cuánto te queda de cada viaje?'],
-  ['Salud financiera', '#F2C230', '¿Aguantas un mes sin facturar?'],
-  ['Camión y operación', '#F2C230', '¿Tu camión, sus papeles y tu chofer están cubiertos?'],
-  ['Gestión comercial', '#B9322D', '¿Puedes cotizar como proveedor serio?'],
-  ['Gestión empresarial', '#B9322D', '¿Tu operación funciona sin ti?'],
+  ['Costos y rentabilidad', 'verde', '¿Sabes cuánto te queda de cada viaje?'],
+  ['Salud financiera', 'ambar', '¿Aguantas un mes sin facturar?'],
+  ['Camión y operación', 'ambar', '¿Tu camión, sus papeles y tu chofer están cubiertos?'],
+  ['Gestión comercial', 'rojo', '¿Puedes cotizar como proveedor serio?'],
+  ['Gestión empresarial', 'rojo', '¿Tu operación funciona sin ti?'],
 ];
 
 const preguntas = [
@@ -142,15 +144,19 @@ export default function Pagina() {
                 </ol>
                 <div className="porque-cta"><Boton /></div>
               </div>
-              <div className="semaforo" role="table" aria-label="Semáforo de las 5 etapas">
+              <div className="semaforo">
                 <h3>Semáforo de las 5 etapas</h3>
-                <p className="porque-sub">Las 5 etapas que medimos en tu semáforo:</p>
-                <div className="semaforo-cab" role="row"><span>Etapa</span><span>Estado</span></div>
-                {etapas.map(([n, c, q]) => (
-                  <div className="semaforo-fila" role="row" key={n}>
-                    <b>{n}</b><span>{q}</span><i style={{ background: c }} />
-                  </div>
-                ))}
+                <p className="semaforo-nota">Ejemplo de cómo ves tu operación al terminar la reunión.</p>
+                <ol className="semaforo-lista">
+                  {etapas.map(([nombre, estado, pregunta], i) => (
+                    <li className={`semaforo-fila es-${estado}`} key={nombre}>
+                      <i aria-hidden="true">{i + 1}</i>
+                      <b>{nombre}</b>
+                      <em>{estados[estado]}</em>
+                      <span>{pregunta}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
           </section>
