@@ -136,11 +136,11 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 - **H2:** Diagnóstico Ruta Fija — S/ 300 *(pago único)*
 - Una revisión técnica de tu operación para dejar de cotizar a ciegas.
 - Incluye:
-  - **Lectura previa de tu formulario (20–30 min):** llego con tus datos revisados para no perder media hora preguntando lo básico.
   - **Sesión de diagnóstico por Meet (1 hora 1 a 1):** desarmamos costos, márgenes y cuellos de botella en vivo.
   - **Hoja de rentabilidad:** ves cuánto deja hoy cada servicio y cuál es tu tarifa mínima para no perder dinero.
   - **Semáforo de las 5 etapas:** ubicas en verde, amarillo o rojo Costos, Salud financiera, Camión, Comercial y Empresarial.
   - **3 prioridades + plan de 30 días:** sabes qué ordenar primero y qué tarea te toca el lunes.
+  - **Informe de 2 páginas:** tus números, tus etapas y tu plan en un solo documento.
 - **Hablemos claro:** no te prometo contratos ni ingresos asegurados en una hora. Te prometo claridad: saber cuánto deja hoy tu camión, dónde se está yendo el dinero y qué ordenar primero.
 - **Botón:** QUIERO MI DIAGNÓSTICO →
 - *Micro-línea:* Diagnóstico 1 a 1 por Meet con Miguel Chinchay · S/ 300 pago único

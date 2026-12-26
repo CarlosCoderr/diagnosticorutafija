@@ -197,11 +197,11 @@ export default function Pagina() {
               <h2>Diagnóstico Ruta Fija — S/ 300 <span>(pago único)</span></h2>
               <p className="oferta-intro">Una revisión técnica de tu operación para dejar de cotizar a ciegas.</p>
               <ul className="incluye">
-                <li><IconoOferta d={iconos.previa} /><span><b>Lectura previa de tu formulario (20–30 min):</b> llego con tus datos revisados para no perder media hora preguntando lo básico.</span></li>
                 <li><IconoOferta d={iconos.meet} /><span><b>Sesión de diagnóstico por Meet (1 hora 1 a 1):</b> desarmamos costos, márgenes y cuellos de botella en vivo.</span></li>
                 <li><IconoOferta d={iconos.hoja} /><span><b>Hoja de rentabilidad:</b> ves cuánto deja hoy cada servicio y cuál es tu tarifa mínima para no perder dinero.</span></li>
                 <li><IconoOferta d={iconos.semaforo} /><span><b>Semáforo de las 5 etapas:</b> ubicas en verde, amarillo o rojo Costos, Salud financiera, Camión, Comercial y Empresarial.</span></li>
                 <li><IconoOferta d={iconos.plan} /><span><b>3 prioridades + plan de 30 días:</b> sabes qué ordenar primero y qué tarea te toca el lunes.</span></li>
+                <li><IconoOferta d={iconos.previa} /><span><b>Informe de 2 páginas:</b> tus números, tus etapas y tu plan en un solo documento.</span></li>
               </ul>
               <p><strong>Hablemos claro:</strong> no te prometo contratos ni ingresos asegurados en una hora. Te prometo claridad: saber cuánto deja hoy tu camión, dónde se está yendo el dinero y qué ordenar primero.</p>
               <Boton />
