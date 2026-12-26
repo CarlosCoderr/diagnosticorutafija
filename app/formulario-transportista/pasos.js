@@ -1,6 +1,6 @@
 'use client';
 import { Texto, Area, Lista, Opciones, Casilla } from '../formulario-comun/campos';
-import { ZONAS, OTRA_PROVINCIA, CAMIONES, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
+import { ZONAS, OTRA_PROVINCIA, CAMIONES, CLIENTE, SITUACION } from './datos';
 
 export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {
   const c = d.contacto;
@@ -27,9 +27,9 @@ function Operacion({ d, set, err }) {
       {o.camiones === 'mas' && (
         <p className="fm-aviso">El diagnóstico está pensado para 1 a 3 camiones. Responde pensando en tu camión principal; los demás los vemos juntos en la reunión.</p>
       )}
-      <Texto req filtro="ruta" ruta="operacion.camion" valor={o.camion} set={set} err={err} label="¿Qué camión es el principal y de qué año?" ayuda="Ejemplo: Hino frigorífico 5 TM, 2019" maxLength={80} />
+      <Texto req filtro="decimal" ruta="operacion.capacidad" valor={o.capacidad} set={set} err={err} modo="decimal" sufijo="toneladas" label="¿Cuál es la capacidad de carga de tu camión principal?" ayuda="Solo números. Ejemplo: 5" maxLength={4} />
+      <Texto req filtro="entero4" ruta="operacion.anio" valor={o.anio} set={set} err={err} modo="numeric" label="¿De qué año es ese camión?" ayuda="Ejemplo: 2019" maxLength={4} />
       <Texto req filtro="ruta" ruta="operacion.carga" valor={o.carga} set={set} err={err} label="¿Qué carga mueve tu camión principal?" ayuda="Ejemplo: pollo refrigerado, abarrotes, fruta" maxLength={80} />
-      <Opciones req ruta="operacion.quien" valor={o.quien} set={set} err={err} label="¿Quién lo maneja?" lista={QUIEN} variante="columna" />
       <Texto req filtro="entero2" ruta="operacion.servicios" valor={o.servicios} set={set} err={err} label="¿Cuántos servicios hizo ese camión el último mes?" ayuda="Solo números. Cuenta cada vez que salió a trabajar de verdad." modo="numeric" sufijo="servicios" maxLength={2} />
     </>
   );
@@ -41,41 +41,12 @@ function Servicio({ d, set, err }) {
     <>
       <p className="fm-intro">Piensa en el servicio que más repites con tu camión principal.</p>
       <Texto req filtro="ruta" ruta="servicio.ruta" valor={s.ruta} set={set} err={err} label="¿Cuál es la ruta?" ayuda="Ejemplo: Lima – Huaral, ida y vuelta" maxLength={120} />
-      <Texto filtro="entero4" ruta="servicio.km" valor={s.km} set={set} err={err} ns label="¿Cuántos kilómetros son en total, contando el regreso? (opcional)" ayuda="Solo números, aproximado. Ejemplo: 180" modo="numeric" sufijo="km" maxLength={4} />
       <Texto req filtro="decimal" ruta="servicio.tarifa" valor={s.tarifa} set={set} err={err} label="¿Cuánto cobras por ese servicio?" ayuda="Solo números, sin IGV. Ejemplo: 900" modo="decimal" prefijo="S/" />
       <Texto
-        req filtro="decimal" ruta="servicio.libre" valor={s.libre} set={set} err={err} ns modo="decimal" prefijo="S/"
-        label="¿Cuánto crees que te queda libre en ese servicio, después de pagar todos los gastos?"
-        ayuda="No te preocupes si no estás seguro: quiero tu primera impresión, no un cálculo. En la reunión lo comparamos con lo que salga de tus números."
+        req filtro="decimal" ruta="servicio.libre" valor={s.libre} set={set} err={err} ns modo="decimal" sufijo="%"
+        label="¿Qué porcentaje de lo que cobras crees que te queda libre, después de pagar todos los gastos?"
+        ayuda="Del 0 al 100. Ejemplo: si de cada S/ 100 crees que te quedan S/ 20, escribe 20. Es tu primera impresión, no un cálculo."
       />
-    </>
-  );
-}
-
-function Clave({ d, set, err }) {
-  const c = d.clave;
-  return (
-    <>
-      <Opciones req ruta="clave.situacion" valor={c.situacion} set={set} err={err} label="¿Cómo está tu camión principal?" lista={SITUACION} variante="columna" />
-      {(c.situacion === 'pagando' || c.situacion === 'alquilado') && (
-        <Texto req filtro="decimal" ruta="clave.cuota" valor={c.cuota} set={set} err={err} ns modo="decimal" prefijo="S/" label={c.situacion === 'alquilado' ? '¿Cuánto pagas de alquiler al mes por ese camión?' : '¿Cuánto pagas de cuota al mes por ese camión?'} ayuda="Solo números. Ejemplo: 2500." />
-      )}
-      {c.situacion === 'pagado' && (
-        <Texto req filtro="decimal" ruta="clave.valor" valor={c.valor} set={set} err={err} ns modo="decimal" prefijo="S/" label="¿Cuánto crees que vale hoy tu camión, más o menos?" ayuda="Un monto aproximado. Me sirve para calcular cuánto conviene apartar cada mes para renovarlo." />
-      )}
-      <Texto req filtro="decimal" ruta="clave.plata" valor={c.plata} set={set} err={err} ns modo="decimal" prefijo="S/" label="¿Con cuánta plata cuentas hoy para operar o para un imprevisto?" ayuda="Un monto aproximado. Si no tienes, escribe 0." />
-      <Opciones req ruta="clave.cliente" valor={c.cliente} set={set} err={err} label="¿Tienes algún cliente fijo?" lista={CLIENTE} variante="columna" />
-      <Opciones req ruta="clave.diasPago" valor={c.diasPago} set={set} err={err} label="¿En cuántos días te pagan normalmente?" lista={PAGO_DIAS} />
-    </>
-  );
-}
-
-function Empresa({ d, set, err }) {
-  return (
-    <>
-      {PREGUNTAS.map((p) => (
-        <Opciones req key={p.id} ruta={`semaforo.${p.id}`} valor={d.semaforo[p.id]} set={set} err={err} label={p.texto} lista={RESPUESTAS} variante="tres" />
-      ))}
     </>
   );
 }
@@ -85,7 +56,6 @@ export function Palabras({ d, set, err }) {
   return (
     <>
       <Area req maxLength={1000} ruta="palabras.g1" valor={p.g1} set={set} err={err} label="¿Qué es lo que más te preocupa de tu operación hoy?" ayuda="Escríbelo como se lo dirías a un colega." />
-      <Area req maxLength={1000} ruta="palabras.g2" valor={p.g2} set={set} err={err} label="¿Qué te gustaría lograr en los próximos 12 meses?" />
       {/* Campo trampa: las personas no lo ven; los robots sí lo llenan */}
       <div className="fm-trampa" aria-hidden="true">
         <label>No llenes este campo <input type="text" tabIndex={-1} autoComplete="off" value={d.web} onChange={(e) => set('web', e.target.value)} /></label>
@@ -94,11 +64,21 @@ export function Palabras({ d, set, err }) {
   );
 }
 
+function Final(props) {
+  const { d, set, err } = props;
+  const c = d.clave;
+  return (
+    <>
+      <Opciones req ruta="clave.situacion" valor={c.situacion} set={set} err={err} label="¿Cómo está tu camión principal?" lista={SITUACION} variante="columna" />
+      <Opciones req ruta="clave.cliente" valor={c.cliente} set={set} err={err} label="¿Tienes algún cliente fijo?" lista={CLIENTE} variante="columna" />
+      <Palabras {...props} />
+    </>
+  );
+}
+
 export const COMPONENTES = {
   contacto: Contacto,
   operacion: Operacion,
   servicio: Servicio,
-  clave: Clave,
-  empresa: Empresa,
-  palabras: Palabras,
+  final: Final,
 };

@@ -1,4 +1,4 @@
-import { NS, SITUACION, CONOCE, PLAZO, CARGAS, UNIDADES, PAGO, CLIENTE, RESPUESTAS, PREGUNTAS } from './datos';
+import { NS, SITUACION, PLAZO, CARGAS, PAGO, CLIENTE } from './datos';
 import { num, normalizarWhatsapp } from '../formulario-transportista/validar';
 import { waLink } from '../formulario-transportista/enviar';
 import { ENDPOINT_RESPUESTAS } from '../config';
@@ -10,7 +10,7 @@ const monto = (v) => (v === NS ? 'No sé' : v === '' || v == null ? '' : num(v))
 
 // Una fila plana, en el mismo orden que la pestaña «Respuestas inversor» del Excel
 export function carga(d) {
-  const c = d.contacto, p = d.partida, u = d.unidad, k = d.cliente;
+  const c = d.contacto, p = d.partida, k = d.compra;
   return {
     formulario: 'inversor',
     fecha: new Date().toISOString(),
@@ -19,25 +19,13 @@ export function carga(d) {
     zona: c.zona === 'Otra provincia' ? `Otra provincia: ${c.zonaOtra.trim()}` : c.zona,
     consentimiento: c.acepto ? 'Sí' : 'No',
     situacion: et(SITUACION, p.situacion),
-    conoce_rubro: et(CONOCE, p.conoce),
     plazo_compra: et(PLAZO, p.plazo),
-    dinero_hoy: monto(p.dinero),
-    inicial: monto(p.inicial),
-    carga: et(CARGAS, u.carga),
-    tipo_unidad: et(UNIDADES, u.tipo),
-    precio_unidad: monto(u.precio),
-    forma_pago: et(PAGO, u.pago),
-    cuota_mensual: u.pago === 'contado' ? 0 : monto(u.cuota),
-    compromiso_cliente: et(CLIENTE, k.compromiso),
-    servicios_mes_esperados: monto(k.servicios),
-    tarifa_esperada: monto(k.tarifa),
-    MI01: et(RESPUESTAS, d.semaforo.MI01),
-    MI05: et(RESPUESTAS, d.semaforo.MI05),
-    MI08: et(RESPUESTAS, d.semaforo.MI08),
-    MI12: et(RESPUESTAS, d.semaforo.MI12),
-    MI15: et(RESPUESTAS, d.semaforo.MI15),
+    carga: et(CARGAS, p.carga),
+    dinero_hoy: monto(k.dinero),
+    precio_unidad: monto(k.precio),
+    forma_pago: et(PAGO, k.pago),
+    compromiso_cliente: et(CLIENTE, d.cliente.compromiso),
     le_preocupa: d.palabras.g1.trim(),
-    meta_12_meses: d.palabras.g2.trim(),
   };
 }
 
@@ -66,15 +54,9 @@ export function textoResumen(d) {
   return [
     'FORMULARIO INVERSOR · DIAGNÓSTICO RUTA FIJA', '',
     `Nombre: ${f.nombre}`, `WhatsApp: ${f.whatsapp}`, `Zona: ${f.zona}`, '',
-    `Situación: ${f.situacion} · Conoce el rubro: ${f.conoce_rubro} · Plazo: ${f.plazo_compra}`,
-    `Dinero hoy: ${s(f.dinero_hoy)} · Inicial: ${s(f.inicial)}`, '',
-    `Unidad: ${f.tipo_unidad} · Carga: ${f.carga} · Precio: ${s(f.precio_unidad)}`,
-    `Pago: ${f.forma_pago} · Cuota: ${f.cuota_mensual === 0 ? '—' : s(f.cuota_mensual)}`, '',
-    `Cliente antes de comprar: ${f.compromiso_cliente}`,
-    `Servicios al mes esperados: ${f.servicios_mes_esperados} · Tarifa esperada: ${s(f.tarifa_esperada)}`, '',
-    'SEMÁFORO (5 preguntas)',
-    ...PREGUNTAS.map((p) => `  ${p.id} ${p.texto} → ${f[p.id]}`), '',
+    `Situación: ${f.situacion} · Plazo: ${f.plazo_compra} · Carga: ${f.carga}`,
+    `Dinero hoy: ${s(f.dinero_hoy)} · Precio del camión: ${s(f.precio_unidad)} · Pago: ${f.forma_pago}`,
+    `Cliente antes de comprar: ${f.compromiso_cliente}`, '',
     `Le preocupa: ${f.le_preocupa}`,
-    `Meta a 12 meses: ${f.meta_12_meses}`,
   ].join('\n');
 }

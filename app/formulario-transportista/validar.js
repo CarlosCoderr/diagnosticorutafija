@@ -1,4 +1,4 @@
-import { NS, OTRA_PROVINCIA, PREGUNTAS } from './datos';
+import { NS, OTRA_PROVINCIA } from './datos';
 
 // Convierte lo que escribe el cliente en número. Acepta 900, 1,200, 1 200, 1.200,50 y 12,5. Devuelve NaN si no es número.
 export function num(v) {
@@ -17,8 +17,6 @@ export function normalizarWhatsapp(v) {
   return /^9\d{8}$/.test(sin) ? `51${sin}` : '';
 }
 
-const soles = (n) => `S/ ${Number(n).toLocaleString('es-PE')}`;
-
 // Devuelve { 'seccion.campo': 'mensaje' } para el paso indicado. Vacío = todo bien.
 export function validarPaso(id, d) {
   const e = {};
@@ -33,47 +31,30 @@ export function validarPaso(id, d) {
   if (id === 'operacion') {
     const o = d.operacion;
     if (!o.camiones) e['operacion.camiones'] = 'Elige cuántos camiones tienes.';
-    if (o.camion.trim().length < 3) e['operacion.camion'] = 'Escribe qué camión es y de qué año.';
+    if (!(num(o.capacidad) > 0 && num(o.capacidad) <= 40)) e['operacion.capacidad'] = 'Escribe la capacidad en toneladas. Ejemplo: 5.';
+    if (!(/^\d{4}$/.test(o.anio) && Number(o.anio) >= 1970 && Number(o.anio) <= new Date().getFullYear() + 1)) e['operacion.anio'] = 'Escribe el año con 4 números. Ejemplo: 2019.';
     if (o.carga.trim().length < 3) e['operacion.carga'] = 'Escribe qué carga mueve tu camión principal.';
-    if (!o.quien) e['operacion.quien'] = 'Elige quién lo maneja.';
     if (!/^\d{1,2}$/.test(o.servicios)) e['operacion.servicios'] = 'Escribe solo números: cuántos servicios hizo el último mes (de 0 a 99). Si no salió, pon 0.';
   }
   if (id === 'servicio') {
     const s = d.servicio;
     if (s.ruta.trim().length < 3 || s.ruta.length > 120) e['servicio.ruta'] = 'Escribe la ruta. Ejemplo: Lima – Huaral, ida y vuelta (máximo 120 caracteres).';
-    if (s.km !== '' && s.km !== NS && !(/^\d{1,4}$/.test(s.km) && Number(s.km) >= 1 && Number(s.km) <= 5000)) e['servicio.km'] = 'Escribe solo números, contando el regreso (de 1 a 5000), o marca «No sé».';
     const tarifa = num(s.tarifa);
     if (!(tarifa > 0 && tarifa <= 100000)) e['servicio.tarifa'] = 'Escribe cuánto cobras por ese servicio, sin IGV. Ejemplo: 900.';
-    if (s.libre === '') e['servicio.libre'] = 'Escribe un monto aproximado o marca «No sé».';
+    if (s.libre === '') e['servicio.libre'] = 'Escribe un porcentaje aproximado o marca «No sé».';
     else if (s.libre !== NS) {
       const libre = num(s.libre);
-      if (Number.isNaN(libre)) e['servicio.libre'] = 'Escribe solo números, o marca «No sé».';
-      else if (tarifa > 0 && libre > tarifa) e['servicio.libre'] = `Lo que te queda no puede ser más de lo que cobras (${soles(tarifa)}).`;
+      if (!(libre >= 0 && libre <= 100)) e['servicio.libre'] = 'Escribe un porcentaje de 0 a 100, o marca «No sé».';
     }
   }
-  if (id === 'clave') {
-    const c = d.clave;
-    if (!c.situacion) e['clave.situacion'] = 'Elige una opción.';
-    if (c.situacion === 'pagando' || c.situacion === 'alquilado') {
-      if (c.cuota === '') e['clave.cuota'] = 'Escribe el monto mensual o marca «No sé».';
-      else if (c.cuota !== NS && !(num(c.cuota) > 0 && num(c.cuota) <= 100000)) e['clave.cuota'] = 'Escribe solo números, mayor que 0. Ejemplo: 2500.';
-    }
-    if (c.situacion === 'pagado') {
-      if (c.valor === '') e['clave.valor'] = 'Escribe un monto aproximado o marca «No sé».';
-      else if (c.valor !== NS && !(num(c.valor) > 0 && num(c.valor) <= 2000000)) e['clave.valor'] = 'Escribe solo números. Ejemplo: 120000.';
-    }
-    if (c.plata === '') e['clave.plata'] = 'Escribe un monto aproximado o marca «No sé».';
-    else if (c.plata !== NS && !(num(c.plata) >= 0 && num(c.plata) <= 10000000)) e['clave.plata'] = 'Escribe solo números. Ejemplo: 5000.';
-    if (!c.cliente) e['clave.cliente'] = 'Elige una opción.';
-    if (!c.diasPago) e['clave.diasPago'] = 'Elige una opción.';
-  }
-  if (id === 'empresa') {
-    PREGUNTAS.forEach((p) => { if (!d.semaforo[p.id]) e[`semaforo.${p.id}`] = 'Elige una respuesta.'; });
+  if (id === 'final') {
+    if (!d.clave.situacion) e['clave.situacion'] = 'Elige una opción.';
+    if (!d.clave.cliente) e['clave.cliente'] = 'Elige una opción.';
+    Object.assign(e, validarPaso('palabras', d));
   }
   if (id === 'palabras') {
     if (d.palabras.g1.trim().length < 5) e['palabras.g1'] = 'Cuéntame con tus palabras, aunque sea en una frase.';
-    if (d.palabras.g2.trim().length < 5) e['palabras.g2'] = 'Cuéntame qué quieres lograr, aunque sea en una frase.';
-    ['g1', 'g2'].forEach((k) => { if (d.palabras[k].length > 1000) e[`palabras.${k}`] = 'Es muy largo. Resúmelo en pocas líneas (máximo 1000 caracteres).'; });
+    Object.keys(d.palabras).forEach((k) => { if (d.palabras[k].length > 1000) e[`palabras.${k}`] = 'Es muy largo. Resúmelo en pocas líneas (máximo 1000 caracteres).'; });
   }
   return e;
 }
