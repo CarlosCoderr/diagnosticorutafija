@@ -1,6 +1,6 @@
 'use client';
 import { Texto, Area, Lista, Opciones, Casilla } from '../formulario-comun/campos';
-import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, RESPUESTAS, PREGUNTAS } from './datos';
+import { ZONAS, OTRA_PROVINCIA, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
 
 export function Contacto({ d, set, err, zonaLabel = '¿Dónde operas?' }) {
   const c = d.contacto;
@@ -27,6 +27,7 @@ function Operacion({ d, set, err }) {
       {o.camiones === 'mas' && (
         <p className="fm-aviso">El diagnóstico está pensado para 1 a 3 camiones. Responde pensando en tu camión principal; los demás los vemos juntos en la reunión.</p>
       )}
+      <Texto req filtro="ruta" ruta="operacion.camion" valor={o.camion} set={set} err={err} label="¿Qué camión es el principal y de qué año?" ayuda="Ejemplo: Hino frigorífico 5 TM, 2019" maxLength={80} />
       <Opciones req ruta="operacion.carga" valor={o.carga} set={set} err={err} label="¿Qué carga mueve tu camión principal?" lista={CARGAS} />
       <Opciones req ruta="operacion.quien" valor={o.quien} set={set} err={err} label="¿Quién lo maneja?" lista={QUIEN} variante="columna" />
       <Texto req filtro="entero2" ruta="operacion.servicios" valor={o.servicios} set={set} err={err} label="¿Cuántos servicios hizo ese camión el último mes?" ayuda="Solo números. Cuenta cada vez que salió a trabajar de verdad." modo="numeric" sufijo="servicios" maxLength={2} />
@@ -62,7 +63,9 @@ function Clave({ d, set, err }) {
       {c.situacion === 'pagado' && (
         <Texto req filtro="decimal" ruta="clave.valor" valor={c.valor} set={set} err={err} ns modo="decimal" prefijo="S/" label="¿Cuánto crees que vale hoy tu camión, más o menos?" ayuda="Un monto aproximado. Me sirve para calcular cuánto conviene apartar cada mes para renovarlo." />
       )}
+      <Texto req filtro="decimal" ruta="clave.plata" valor={c.plata} set={set} err={err} ns modo="decimal" prefijo="S/" label="¿Con cuánta plata cuentas hoy para operar o para un imprevisto?" ayuda="Un monto aproximado. Si no tienes, escribe 0." />
       <Opciones req ruta="clave.cliente" valor={c.cliente} set={set} err={err} label="¿Tienes algún cliente fijo?" lista={CLIENTE} variante="columna" />
+      <Opciones req ruta="clave.diasPago" valor={c.diasPago} set={set} err={err} label="¿En cuántos días te pagan normalmente?" lista={PAGO_DIAS} />
     </>
   );
 }
@@ -82,6 +85,7 @@ export function Palabras({ d, set, err }) {
   return (
     <>
       <Area req maxLength={1000} ruta="palabras.g1" valor={p.g1} set={set} err={err} label="¿Qué es lo que más te preocupa de tu operación hoy?" ayuda="Escríbelo como se lo dirías a un colega." />
+      <Area req maxLength={1000} ruta="palabras.g2" valor={p.g2} set={set} err={err} label="¿Qué te gustaría lograr en los próximos 12 meses?" />
       {/* Campo trampa: las personas no lo ven; los robots sí lo llenan */}
       <div className="fm-trampa" aria-hidden="true">
         <label>No llenes este campo <input type="text" tabIndex={-1} autoComplete="off" value={d.web} onChange={(e) => set('web', e.target.value)} /></label>

@@ -79,7 +79,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 - Las 3 reglas que guían esa revisión:
   1. **Primero el número, después la tarifa.** Costos + utilidad esperada = precio mínimo.
   2. **Primero el contrato, después el camión.** Se proyecta la caja antes de firmar otra cuota.
-  3. **Prevenir, no apagar incendios.** Mantenimiento, frío y liquidación por viaje.
+  3. **Prevenir, no apagar incendios.** Mantenimiento, frío y la cuenta de cada viaje.
 - **Botón:** QUIERO MI DIAGNÓSTICO →
 - *Micro-línea:* Diagnóstico 1 a 1 por Meet con Miguel Chinchay · S/ 300 pago único
 
@@ -87,11 +87,11 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 - **H3:** Semáforo de las 5 etapas
 - Las 5 etapas que medimos en tu semáforo:
 - Encabezado: ETAPA · ESTADO
-  - **Base** (verde) — ¿Sabes cuánto te deja cada servicio?
-  - **Unidad** (amarillo) — ¿Tu camión calza con la carga y su mantenimiento?
-  - **Equipo** (amarillo) — ¿Sigues operando si falta tu chofer?
-  - **Contratos** (rojo) — ¿Puedes cotizar como proveedor serio?
-  - **Sistema** (rojo) — ¿Liquidas viaje por viaje y controlas el frío?
+  - **Costos y rentabilidad** (verde) — ¿Sabes cuánto te queda de cada viaje?
+  - **Salud financiera** (amarillo) — ¿Aguantas un mes sin facturar?
+  - **Camión y operación** (amarillo) — ¿Tu camión, sus papeles y tu chofer están cubiertos?
+  - **Gestión comercial** (rojo) — ¿Puedes cotizar como proveedor serio?
+  - **Gestión empresarial** (rojo) — ¿Tu operación funciona sin ti?
 
 ---
 
@@ -104,7 +104,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 |---|---|
 | "No sé cuánto gano" | **Hoja de rentabilidad** — Utilidad real y margen por servicio, llena con tus números. |
 | "No sé hasta dónde bajar" | **Tu tarifa mínima** — El piso exacto para no cotizar a ciegas ni regalar el flete. |
-| "No sé qué está primero" | **Semáforo de las 5 etapas** — Base, Unidad, Equipo, Contratos y Sistema en verde, amarillo o rojo. |
+| "No sé qué está primero" | **Semáforo de las 5 etapas** — Costos, Salud financiera, Camión, Comercial y Empresarial en verde, amarillo o rojo. |
 | "No sé qué hacer el lunes" | **3 prioridades y plan de 30 días** — Qué ordenas primero y qué conviene trabajar acompañado. |
 | "Quiero meter otro camión" | **Proyección de caja** — Ves qué pasa con tu liquidez antes de firmar otra cuota. |
 
@@ -139,7 +139,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
   - **Lectura previa de tu formulario (20–30 min):** llego con tus datos revisados para no perder media hora preguntando lo básico.
   - **Sesión de diagnóstico por Meet (1 hora 1 a 1):** desarmamos costos, márgenes y cuellos de botella en vivo.
   - **Hoja de rentabilidad:** ves cuánto deja hoy cada servicio y cuál es tu tarifa mínima para no perder dinero.
-  - **Semáforo de las 5 etapas:** ubicas en verde, amarillo o rojo Base, Unidad, Equipo, Contratos y Sistema.
+  - **Semáforo de las 5 etapas:** ubicas en verde, amarillo o rojo Costos, Salud financiera, Camión, Comercial y Empresarial.
   - **3 prioridades + plan de 30 días:** sabes qué ordenar primero y qué tarea te toca el lunes.
 - **Hablemos claro:** no te prometo contratos ni ingresos asegurados en una hora. Te prometo claridad: saber cuánto deja hoy tu camión, dónde se está yendo el dinero y qué ordenar primero.
 - **Botón:** QUIERO MI DIAGNÓSTICO →

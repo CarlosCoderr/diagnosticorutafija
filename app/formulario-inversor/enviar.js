@@ -33,10 +33,11 @@ export function carga(d) {
     tarifa_esperada: monto(k.tarifa),
     MI01: et(RESPUESTAS, d.semaforo.MI01),
     MI05: et(RESPUESTAS, d.semaforo.MI05),
-    MI07: et(RESPUESTAS, d.semaforo.MI07),
-    MI11: et(RESPUESTAS, d.semaforo.MI11),
-    MI13: et(RESPUESTAS, d.semaforo.MI13),
+    MI08: et(RESPUESTAS, d.semaforo.MI08),
+    MI12: et(RESPUESTAS, d.semaforo.MI12),
+    MI15: et(RESPUESTAS, d.semaforo.MI15),
     le_preocupa: d.palabras.g1.trim(),
+    meta_12_meses: d.palabras.g2.trim(),
   };
 }
 
@@ -74,5 +75,6 @@ export function textoResumen(d) {
     'SEMÁFORO (5 preguntas)',
     ...PREGUNTAS.map((p) => `  ${p.id} ${p.texto} → ${f[p.id]}`), '',
     `Le preocupa: ${f.le_preocupa}`,
+    `Meta a 12 meses: ${f.meta_12_meses}`,
   ].join('\n');
 }

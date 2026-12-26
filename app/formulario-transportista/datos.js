@@ -2,7 +2,7 @@
 // Fuente de las preguntas: 03 KIT DIAGNÓSTICO/2 Formularios/02_FORMULARIO_TRANSPORTISTA.md (F1 a F20; F21 y F22 se quitaron el 22/12/2026).
 // Cada paso trae «paraQue»: la frase en primera persona que explica por qué se pregunta.
 
-export const STORAGE_KEY = 'rf-formulario-v3';
+export const STORAGE_KEY = 'rf-formulario-v4';
 export const NS = 'ns'; // valor interno de «No sé»
 
 export const PASOS = [
@@ -51,15 +51,22 @@ export const SITUACION = [
   ['pagando', 'Lo estoy pagando (cuotas o leasing)'],
   ['alquilado', 'Es de otra persona y le pago alquiler'],
 ];
+export const PAGO_DIAS = [
+  ['contado', 'Al contado'],
+  ['15', 'Hasta 15 días'],
+  ['30', '16 a 30 días'],
+  ['60', '31 a 60 días'],
+  ['mas', 'Más de 60 días'],
+];
 export const RESPUESTAS = [['si', 'Sí'], ['medias', 'A medias'], ['no', 'No']];
 
-// Una pregunta por etapa del semáforo (Base, Unidad, Equipo, Contratos, Sistema)
+// Una pregunta por etapa del semáforo (Costos, Salud financiera, Camión, Comercial, Empresarial)
 export const PREGUNTAS = [
-  { id: 'M01', texto: '¿Sabes cuánto te deja cada servicio?' },
-  { id: 'M05', texto: '¿Haces mantenimiento preventivo con fechas?' },
-  { id: 'M07', texto: '¿La operación funciona si tú no estás?' },
-  { id: 'M11', texto: '¿Tienes una cotización formal lista para enviar?' },
-  { id: 'M13', texto: '¿Liquidas cada viaje?' },
+  { id: 'M01', texto: '¿Sabes cuánto te queda de cada viaje?' },
+  { id: 'M06', texto: 'Si tu camión se malogra, ¿aguantas un mes sin facturar?' },
+  { id: 'M07', texto: '¿Haces mantenimiento con fechas, antes de que falle?' },
+  { id: 'M12', texto: '¿Puedes enviar hoy una cotización formal?' },
+  { id: 'M15', texto: '¿La operación funciona si tú no estás?' },
 ];
 
 export function estadoInicial() {
@@ -67,11 +74,11 @@ export function estadoInicial() {
     paso: 0, // 0 = bienvenida, 1 a 6 = pasos, 7 = gracias
     maxPaso: 0,
     contacto: { nombre: '', whatsapp: '', zona: '', zonaOtra: '', acepto: false },
-    operacion: { camiones: '', carga: '', quien: '', servicios: '' },
+    operacion: { camiones: '', camion: '', carga: '', quien: '', servicios: '' },
     servicio: { ruta: '', km: '', tarifa: '', libre: '' },
-    clave: { situacion: '', cuota: '', valor: '', cliente: '' },
-    semaforo: { M01: '', M05: '', M07: '', M11: '', M13: '' },
-    palabras: { g1: '' },
+    clave: { situacion: '', cuota: '', valor: '', plata: '', cliente: '', diasPago: '' },
+    semaforo: { M01: '', M06: '', M07: '', M12: '', M15: '' },
+    palabras: { g1: '', g2: '' },
     web: '', // campo trampa contra robots: debe quedar vacío
     enviado: false,
     modoEnvio: '',

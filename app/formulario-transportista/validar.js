@@ -33,6 +33,7 @@ export function validarPaso(id, d) {
   if (id === 'operacion') {
     const o = d.operacion;
     if (!o.camiones) e['operacion.camiones'] = 'Elige cuántos camiones tienes.';
+    if (o.camion.trim().length < 3) e['operacion.camion'] = 'Escribe qué camión es y de qué año.';
     if (!o.carga) e['operacion.carga'] = 'Elige qué carga mueve tu camión principal.';
     if (!o.quien) e['operacion.quien'] = 'Elige quién lo maneja.';
     if (!/^\d{1,2}$/.test(o.servicios)) e['operacion.servicios'] = 'Escribe solo números: cuántos servicios hizo el último mes (de 0 a 99). Si no salió, pon 0.';
@@ -61,14 +62,18 @@ export function validarPaso(id, d) {
       if (c.valor === '') e['clave.valor'] = 'Escribe un monto aproximado o marca «No sé».';
       else if (c.valor !== NS && !(num(c.valor) > 0 && num(c.valor) <= 2000000)) e['clave.valor'] = 'Escribe solo números. Ejemplo: 120000.';
     }
+    if (c.plata === '') e['clave.plata'] = 'Escribe un monto aproximado o marca «No sé».';
+    else if (c.plata !== NS && !(num(c.plata) >= 0 && num(c.plata) <= 10000000)) e['clave.plata'] = 'Escribe solo números. Ejemplo: 5000.';
     if (!c.cliente) e['clave.cliente'] = 'Elige una opción.';
+    if (!c.diasPago) e['clave.diasPago'] = 'Elige una opción.';
   }
   if (id === 'empresa') {
     PREGUNTAS.forEach((p) => { if (!d.semaforo[p.id]) e[`semaforo.${p.id}`] = 'Elige una respuesta.'; });
   }
   if (id === 'palabras') {
     if (d.palabras.g1.trim().length < 5) e['palabras.g1'] = 'Cuéntame con tus palabras, aunque sea en una frase.';
-    ['g1'].forEach((k) => { if (d.palabras[k].length > 1000) e[`palabras.${k}`] = 'Es muy largo. Resúmelo en pocas líneas (máximo 1000 caracteres).'; });
+    if (d.palabras.g2.trim().length < 5) e['palabras.g2'] = 'Cuéntame qué quieres lograr, aunque sea en una frase.';
+    ['g1', 'g2'].forEach((k) => { if (d.palabras[k].length > 1000) e[`palabras.${k}`] = 'Es muy largo. Resúmelo en pocas líneas (máximo 1000 caracteres).'; });
   }
   return e;
 }

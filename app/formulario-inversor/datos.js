@@ -2,7 +2,7 @@
 // Fuente: 03 KIT DIAGNÓSTICO/2 Formularios/03_FORMULARIO_INVERSOR.md y 3 Calculos y lecturas/07_SEMAFORO_INVERSOR.md.
 export { NS, ZONAS, OTRA_PROVINCIA, RESPUESTAS } from '../formulario-transportista/datos';
 
-export const STORAGE_KEY = 'rf-formulario-inversor-v1';
+export const STORAGE_KEY = 'rf-formulario-inversor-v3';
 
 export const PASOS = [
   {
@@ -47,13 +47,13 @@ export const CLIENTE = [
   ['escrito', 'Tengo un compromiso firmado o por escrito'],
 ];
 
-// Una pregunta por etapa del semáforo adaptado (Base, Unidad, Equipo, Contratos, Sistema)
+// Una pregunta por etapa del semáforo adaptado (Costos, Salud financiera, Camión, Comercial, Empresarial)
 export const PREGUNTAS = [
-  { id: 'MI01', texto: '¿Sabes cuánto te dejaría cada servicio con la unidad que piensas comprar?' },
-  { id: 'MI05', texto: '¿Sabes qué mantenimiento preventivo necesita y cuánto cuesta?' },
-  { id: 'MI07', texto: '¿Tienes definido quién manejaría la unidad?' },
-  { id: 'MI11', texto: '¿Tienes una cotización formal lista para enviar?' },
-  { id: 'MI13', texto: '¿Sabes cómo liquidarías cada viaje?' },
+  { id: 'MI01', texto: '¿Sabes cuánto te dejaría cada viaje con el camión que piensas comprar?' },
+  { id: 'MI05', texto: '¿Puedes pagar la inicial sin quedarte en cero?' },
+  { id: 'MI08', texto: '¿Sabes qué mantenimiento necesita y cuánto cuesta?' },
+  { id: 'MI12', texto: '¿Puedes enviar hoy una cotización formal?' },
+  { id: 'MI15', texto: '¿Sabes quién manejaría el camión y cómo lo supervisarías?' },
 ];
 
 export function estadoInicial() {
@@ -64,8 +64,8 @@ export function estadoInicial() {
     partida: { situacion: '', conoce: '', plazo: '', dinero: '', inicial: '' },
     unidad: { carga: '', tipo: '', precio: '', pago: '', cuota: '' },
     cliente: { compromiso: '', servicios: '', tarifa: '' },
-    semaforo: { MI01: '', MI05: '', MI07: '', MI11: '', MI13: '' },
-    palabras: { g1: '' },
+    semaforo: { MI01: '', MI05: '', MI08: '', MI12: '', MI15: '' },
+    palabras: { g1: '', g2: '' },
     web: '', // campo trampa contra robots: debe quedar vacío
     enviado: false,
     modoEnvio: '',

@@ -1,5 +1,5 @@
 import { WHATSAPP, ENDPOINT_RESPUESTAS } from '../config';
-import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, RESPUESTAS, PREGUNTAS } from './datos';
+import { NS, CAMIONES, CARGAS, QUIEN, CLIENTE, SITUACION, PAGO_DIAS, RESPUESTAS, PREGUNTAS } from './datos';
 import { num, normalizarWhatsapp } from './validar';
 
 // Sin servidor: las respuestas se quedan en el celular del cliente y él se las manda a Miguel
@@ -18,6 +18,7 @@ export function carga(d) {
     zona: c.zona === 'Otra provincia' ? `Otra provincia: ${c.zonaOtra.trim()}` : c.zona,
     consentimiento: c.acepto ? 'Sí' : 'No',
     camiones: et(CAMIONES, d.operacion.camiones),
+    camion: d.operacion.camion.trim(),
     carga: et(CARGAS, d.operacion.carga),
     quien_maneja: et(QUIEN, d.operacion.quien),
     servicios_mes: num(d.operacion.servicios),
@@ -28,13 +29,16 @@ export function carga(d) {
     situacion_camion: et(SITUACION, d.clave.situacion),
     cuota_mensual: d.clave.situacion === 'pagado' ? 0 : d.clave.cuota === NS ? 'No sé' : num(d.clave.cuota),
     valor_camion: d.clave.situacion === 'pagado' ? (d.clave.valor === NS ? 'No sé' : num(d.clave.valor)) : '',
+    plata_disponible: d.clave.plata === NS ? 'No sé' : num(d.clave.plata),
     cliente_fijo: et(CLIENTE, d.clave.cliente),
+    dias_de_pago: et(PAGO_DIAS, d.clave.diasPago),
     M01: et(RESPUESTAS, d.semaforo.M01),
-    M05: et(RESPUESTAS, d.semaforo.M05),
+    M06: et(RESPUESTAS, d.semaforo.M06),
     M07: et(RESPUESTAS, d.semaforo.M07),
-    M11: et(RESPUESTAS, d.semaforo.M11),
-    M13: et(RESPUESTAS, d.semaforo.M13),
+    M12: et(RESPUESTAS, d.semaforo.M12),
+    M15: et(RESPUESTAS, d.semaforo.M15),
     le_preocupa: d.palabras.g1.trim(),
+    meta_12_meses: d.palabras.g2.trim(),
   };
 }
 
@@ -64,6 +68,7 @@ export function textoResumen(d) {
     'FORMULARIO · DIAGNÓSTICO RUTA FIJA', '',
     `Nombre: ${f.nombre}`, `WhatsApp: ${f.whatsapp}`, `Zona: ${f.zona}`, '',
     `Camiones: ${f.camiones} · Carga: ${f.carga} · Lo maneja: ${f.quien_maneja}`,
+    `Camión principal: ${f.camion}`,
     `Servicios el último mes: ${f.servicios_mes}`, '',
     `Servicio más frecuente: ${f.ruta}`,
     `Km: ${f.km} · Cobra: S/ ${f.tarifa_sin_igv} (sin IGV)`,
@@ -72,10 +77,12 @@ export function textoResumen(d) {
     d.clave.situacion === 'pagado'
       ? `Valor aproximado: ${f.valor_camion === 'No sé' ? 'No sé' : `S/ ${f.valor_camion}`}`
       : `Cuota o alquiler mensual: ${f.cuota_mensual === 'No sé' ? 'No sé' : `S/ ${f.cuota_mensual}`}`,
-    `Cliente fijo: ${f.cliente_fijo}`, '',
+    `Plata disponible: ${f.plata_disponible === 'No sé' ? 'No sé' : `S/ ${f.plata_disponible}`}`,
+    `Cliente fijo: ${f.cliente_fijo} · Le pagan: ${f.dias_de_pago}`, '',
     'SEMÁFORO (5 preguntas)',
     ...PREGUNTAS.map((p) => `  ${p.id} ${p.texto} → ${f[p.id]}`), '',
     `Le preocupa: ${f.le_preocupa}`,
+    `Meta a 12 meses: ${f.meta_12_meses}`,
   ];
   return L.join('\n');
 }

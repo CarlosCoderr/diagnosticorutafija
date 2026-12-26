@@ -24,7 +24,7 @@ Enseña alguien que dirige hoy una operación de 10 unidades frigoríficas, con 
 
 ## Operating Context
 
-El transportista cotiza al momento, paga cuota mensual, depende de su chofer. Entregables: hoja de rentabilidad (utilidad por servicio, tarifa mínima), semáforo de 5 etapas (Base, Unidad, Equipo, Contratos, Sistema), 3 prioridades, plan de 30 días.
+El transportista cotiza al momento, paga cuota mensual, depende de su chofer. Entregables: hoja de rentabilidad (utilidad por servicio, tarifa mínima), semáforo de 5 etapas (Costos y rentabilidad, Salud financiera, Camión y operación, Gestión comercial, Gestión empresarial), 3 prioridades, plan de 30 días.
 
 ## Capabilities and Constraints
 

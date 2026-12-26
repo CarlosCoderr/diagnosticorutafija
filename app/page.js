@@ -15,7 +15,7 @@ const IconoOferta = ({ d }) => (
   <svg className="icono-oferta" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>
 );
 
-const MICRO = 'Diagnóstico 1 a 1 por Meet con Miguel Chinchay · S/ 300 pago único';
+const MICRO = 'Pago único S/ 300 · 1h por Meet · Si no recibes tu hoja y plan de 30 días, te devolvemos el dinero.';
 
 // Botón principal: siempre lleva debajo la micro-línea de la oferta.
 const Boton = ({ children = 'Quiero mi diagnóstico', micro = true }) => (
@@ -28,15 +28,15 @@ const Boton = ({ children = 'Quiero mi diagnóstico', micro = true }) => (
 const reglas = [
   ['Primero el número, después la tarifa.', 'Costos + utilidad esperada = precio mínimo.'],
   ['Primero el contrato, después el camión.', 'Se proyecta la caja antes de firmar otra cuota.'],
-  ['Prevenir, no apagar incendios.', 'Mantenimiento, frío y liquidación por viaje.'],
+  ['Prevenir, no apagar incendios.', 'Mantenimiento, frío y la cuenta de cada viaje.'],
 ];
 
 const etapas = [
-  ['Base', '#1F7A4D', '¿Sabes cuánto te deja cada servicio?'],
-  ['Unidad', '#F2C230', '¿Tu camión calza con la carga y su mantenimiento?'],
-  ['Equipo', '#F2C230', '¿Sigues operando si falta tu chofer?'],
-  ['Contratos', '#B9322D', '¿Puedes cotizar como proveedor serio?'],
-  ['Sistema', '#B9322D', '¿Liquidas viaje por viaje y controlas el frío?'],
+  ['Costos y rentabilidad', '#1F7A4D', '¿Sabes cuánto te queda de cada viaje?'],
+  ['Salud financiera', '#F2C230', '¿Aguantas un mes sin facturar?'],
+  ['Camión y operación', '#F2C230', '¿Tu camión, sus papeles y tu chofer están cubiertos?'],
+  ['Gestión comercial', '#B9322D', '¿Puedes cotizar como proveedor serio?'],
+  ['Gestión empresarial', '#B9322D', '¿Tu operación funciona sin ti?'],
 ];
 
 const preguntas = [
@@ -49,18 +49,18 @@ const preguntas = [
 ];
 
 const dolores = [
-  'El camión sale, el viaje se cumple, llega fin de mes… y en la cuenta no queda nada.',
+  'Gestionas la ruta, pagas combustible y gastos… pero al cierre del mes no ves el dinero.',
   'Te piden tarifa y respondes con lo que cobra el vecino para no perder el flete.',
   'No puedes parar la unidad ni un día porque la cuota vence igual.',
   'Falta el chofer a última hora y se te cae la operación entera.',
-  'Entras al taller cuando ya reventó algo, y pierdes esa semana de caja.',
+  'Solo te dedicas a apagar incendios y no planificas los mantenimientos.',
   'Ves a las empresas grandes y sientes que ahí solo entran los de siempre.',
 ];
 
 const pila = [
   ['No sé cuánto gano', 'Hoja de rentabilidad', 'Utilidad real y margen por servicio, llena con tus números.'],
   ['No sé hasta dónde bajar', 'Tu tarifa mínima', 'El piso exacto para no cotizar a ciegas ni regalar el flete.'],
-  ['No sé qué está primero', 'Semáforo de las 5 etapas', 'Base, Unidad, Equipo, Contratos y Sistema en verde, amarillo o rojo.'],
+  ['No sé qué está primero', 'Semáforo de las 5 etapas', 'Costos, Salud financiera, Camión, Comercial y Empresarial en verde, amarillo o rojo.'],
   ['No sé qué hacer el lunes', '3 prioridades y plan de 30 días', 'Qué ordenas primero y qué conviene trabajar acompañado.'],
   ['Quiero meter otro camión', 'Proyección de caja', 'Ves qué pasa con tu liquidez antes de firmar otra cuota.'],
 ];
@@ -72,7 +72,7 @@ export default function Pagina() {
         <section className="portada">
           <div className="hero-oscuro">
             <img fetchPriority="high" decoding="async" className="logo-marca" src="/ruta-fija-logo.png?v=4" alt="Ruta Fija de Miguel Chinchay" width="489" height="170" />
-            <h1>Trabajas todo el mes, pagas la cuota del camión y al cierre <em>sigues sin ver el dinero.</em></h1>
+            <h1>Gestionas conductores, combustible y mantenimiento, pagas la cuota del camión <em>y al cierre sigues sin ver el dinero.</em></h1>
             <p className="entrada">En 1 hora por Meet revisamos tus números reales, sacamos tu <strong>tarifa mínima</strong> y armamos tu plan de 30 días para dejar de cotizar a ciegas.</p>
           </div>
           <div className="reproductor">
@@ -96,7 +96,7 @@ export default function Pagina() {
               <ul className="dolores">
                 {dolores.map((d) => <li key={d}>{d}</li>)}
               </ul>
-              <p className="cierre-dolor">Si te toca más de uno, no es que te falte sacrificio. <strong>Es que estás manejando sin tablero.</strong></p>
+              <p className="cierre-dolor">Si te toca más de uno, no es que te falte sacrificio. <strong>Es que estás manejando a ciegas.</strong></p>
             </div>
             <img loading="lazy" decoding="async" className="familiar-foto" src="/camion-frigorifico.svg" alt="Camión frigorífico blanco" width="800" height="900" />
           </section>
@@ -111,7 +111,7 @@ export default function Pagina() {
             </div>
             <div className="mito-azul">
               <div className="mito-in">
-                <p className="golpe">El problema no son los camiones que te faltan. Es la frecuencia y el control de los que ya tienes.</p>
+                <p className="golpe">El problema no son los camiones que te faltan. Es la frecuencia de fletes y el control de la operación.</p>
                 <p>Un camión sin contrato es un gasto con ruedas.</p>
                 <div className="mito-cta"><Boton /></div>
               </div>
@@ -121,8 +121,8 @@ export default function Pagina() {
           <section className="paradero ancho historia">
             <div className="historia-texto">
             <h2>Yo también tuve camiones y no veía un sol</h2>
-              <p>Soy Miguel Chinchay. En 2014 empecé con una unidad antigua a Piura una vez al mes y otra de 5 toneladas en línea casi toda la semana: tenía unidades rodando, pero letras, dependencia del conductor y cero tranquilidad. El quiebre fue dejar de calcular «en la cabeza» y desarmar los números de cada viaje.</p>
-              <p>Mi primer contrato grande llegó por recomendación de un colega de la universidad, y hoy opero 10 unidades frigoríficas con contratos de más de 8 años con San Fernando y Redondos.</p>
+              <p>Soy Miguel Chinchay. En 2014 empecé con una unidad antigua con ruta al norte una vez al mes y otra de 5 toneladas en línea casi toda la semana: tenía unidades rodando, pero letras, dependencia del conductor y cero tranquilidad. El quiebre fue dejar de calcular «en la cabeza» y empezar a revisar tres cosas en cada viaje: ventas reales, costos fijos y variables, y flujo de caja.</p>
+              <p>Mi primer contrato grande llegó por recomendación de un colega de la universidad, y hoy opero 10 unidades frigoríficas con contratos de más de 8 años con <strong>empresas lideres en el sector alimentos.</strong></p>
               <p>No arranqué con flota nueva ni espalda gigante. Por eso te lo digo sin rodeos: <strong>antes de comprar otro camión, revisa tu flujo de caja y proyéctalo.</strong></p>
               <div className="historia-cta"><Boton /></div>
             </div>
@@ -157,7 +157,7 @@ export default function Pagina() {
 
           <section className="paradero oscura">
             <div className="ancho">
-              <h2 className="centro">Qué destrabas en esa hora <span className="acento">(y qué te llevas)</span></h2>
+              <h2 className="centro">Qué solucionas en esa hora <span className="acento">(y qué te llevas)</span></h2>
               <table className="tabla-valor">
                 <thead>
                   <tr><th scope="col">Si te pasa esto…</th><td aria-hidden="true" className="tv-vacio">→</td><th scope="col">…sales con esto</th></tr>
@@ -187,7 +187,6 @@ export default function Pagina() {
                 <li><b>Nos vemos 1 hora por Meet.</b> Ya revisé tu caso antes y calculamos en vivo.</li>
                 <li><b>Te llevas tu hoja y tu informe de 2 páginas</b> listos para ejecutar.</li>
               </ol>
-              <p className="tip"><strong>Tip:</strong> no tienes que enviarme documentos antes. En la reunión te pediré ver tus facturas o tu estado de cuenta del último mes.</p>
               <Boton />
             </div>
             <img loading="lazy" decoding="async" className="asi-foto" src="/reunion-diagnostico.svg" alt="Revisión de la hoja de rentabilidad en laptop junto a un camión frigorífico en el andén" width="800" height="900" />
@@ -201,7 +200,7 @@ export default function Pagina() {
                 <li><IconoOferta d={iconos.previa} /><span><b>Lectura previa de tu formulario (20–30 min):</b> llego con tus datos revisados para no perder media hora preguntando lo básico.</span></li>
                 <li><IconoOferta d={iconos.meet} /><span><b>Sesión de diagnóstico por Meet (1 hora 1 a 1):</b> desarmamos costos, márgenes y cuellos de botella en vivo.</span></li>
                 <li><IconoOferta d={iconos.hoja} /><span><b>Hoja de rentabilidad:</b> ves cuánto deja hoy cada servicio y cuál es tu tarifa mínima para no perder dinero.</span></li>
-                <li><IconoOferta d={iconos.semaforo} /><span><b>Semáforo de las 5 etapas:</b> ubicas en verde, amarillo o rojo Base, Unidad, Equipo, Contratos y Sistema.</span></li>
+                <li><IconoOferta d={iconos.semaforo} /><span><b>Semáforo de las 5 etapas:</b> ubicas en verde, amarillo o rojo Costos, Salud financiera, Camión, Comercial y Empresarial.</span></li>
                 <li><IconoOferta d={iconos.plan} /><span><b>3 prioridades + plan de 30 días:</b> sabes qué ordenar primero y qué tarea te toca el lunes.</span></li>
               </ul>
               <p><strong>Hablemos claro:</strong> no te prometo contratos ni ingresos asegurados en una hora. Te prometo claridad: saber cuánto deja hoy tu camión, dónde se está yendo el dinero y qué ordenar primero.</p>
