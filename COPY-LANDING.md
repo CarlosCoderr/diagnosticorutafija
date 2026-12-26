@@ -103,10 +103,10 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 | Si te pasa esto… | …sales con esto |
 |---|---|
 | "No sé cuánto gano" | **Hoja de rentabilidad** — Utilidad real y margen por servicio, llena con tus números. |
-| "No sé hasta dónde bajar" | **Tu tarifa mínima** — El piso exacto para no cotizar a ciegas ni regalar el flete. |
+| "No sé hasta dónde bajar el precio" | **Tu tarifa mínima** — El piso exacto para no cotizar a ciegas ni regalar el flete. |
 | "No sé qué está primero" | **Semáforo de las 5 etapas** — Costos, Salud financiera, Camión, Comercial y Empresarial en verde, amarillo o rojo. |
 | "No sé qué hacer el lunes" | **3 prioridades y plan de 30 días** — Qué ordenas primero y qué conviene trabajar acompañado. |
-| "Quiero meter otro camión" | **Proyección de caja** — Ves qué pasa con tu liquidez antes de firmar otra cuota. |
+| "Quiero comprar otro camión" | **Proyección de caja** — Ves qué pasa con tu liquidez antes de firmar otra cuota. |
 
 - **Cierre:** Todo calculado con tus datos reales en una sola sesión por Meet.
 - **Botón:** QUIERO MI DIAGNÓSTICO →
