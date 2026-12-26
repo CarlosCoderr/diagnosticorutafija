@@ -198,7 +198,7 @@ Micro-línea que va siempre bajo cada botón (menos el botón fijo del celular):
 - **H2:** Antes de firmar la cuota de otro camión, mira qué te está dejando el que ya tienes.
 - Un camión sin margen claro no se arregla sumando otra deuda; primero se mide lo que ya rueda.
 - **Botón:** QUIERO MI DIAGNÓSTICO →
-- *Micro-línea:* Diagnóstico 1 a 1 · Pago único S/ 300 · Sin descuentos
+- *Micro-línea:* Pago único S/ 300 · 1h por Meet · Si no recibes tu hoja y plan de 30 días, te devolvemos el dinero.
 
 ---
 

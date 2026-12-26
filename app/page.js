@@ -255,7 +255,7 @@ export default function Pagina() {
             <h2>Antes de firmar la cuota de otro camión, mira qué te está dejando el que ya tienes.</h2>
             <p className="terminal-contexto">Un camión sin margen claro no se arregla sumando otra deuda; primero se mide lo que ya rueda.</p>
             <div className="terminal-cta">
-              <Boton micro="Diagnóstico 1 a 1 · Pago único S/ 300 · Sin descuentos">Quiero mi diagnóstico</Boton>
+              <Boton micro="Pago único S/ 300 · 1h por Meet · Si no recibes tu hoja y plan de 30 días, te devolvemos el dinero.">Quiero mi diagnóstico</Boton>
             </div>
           </div>
         </section>
