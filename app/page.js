@@ -188,7 +188,7 @@ export default function Pagina() {
               <h2>Así se hace (sin quitarte semanas)</h2>
               <ol className="pasos">
                 <li><b>Haz clic en «Quiero mi diagnóstico».</b> Te lleva a WhatsApp, resolvemos tus dudas y te paso mi calendario: ahí eliges el día y la hora y marcas si eres transportista o inversor.</li>
-                <li><b>Pagas S/ 300</b> por Yape o transferencia y llenas el formulario corto que te llega por WhatsApp (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
+                <li><b>Pagas S/ 300</b> por Yape o transferencia y envías la captura. Ahí te llega por WhatsApp un formulario corto (unos 5 minutos). Si no tienes un dato exacto, pon «No sé»; lo aterrizamos juntos.</li>
                 <li><b>Confirmo tu pago</b> y tu espacio queda confirmado. El enlace de Meet te llega por correo y por WhatsApp al reservar.</li>
                 <li><b>Nos vemos 1 hora por Meet.</b> Ya revisé tu caso antes y calculamos en vivo.</li>
                 <li><b>Te llevas tu hoja y tu informe de 2 páginas</b> listos para ejecutar.</li>
