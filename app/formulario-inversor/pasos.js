@@ -34,7 +34,7 @@ function Final(props) {
   return (
     <>
       <Opciones req ruta="cliente.compromiso" valor={d.cliente.compromiso} set={set} err={err} label="¿Tienes algún cliente o compromiso de servicios antes de comprar?" lista={CLIENTE} variante="columna" />
-      <Palabras {...props} />
+      <Palabras {...props} pregunta="¿Qué es lo que más te preocupa de comprar tu camión?" />
     </>
   );
 }

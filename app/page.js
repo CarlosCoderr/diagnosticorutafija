@@ -124,7 +124,7 @@ export default function Pagina() {
             <div className="historia-texto">
             <h2>Yo también tuve camiones y no veía un sol</h2>
               <p>Soy Miguel Chinchay. En 2014 empecé con una unidad antigua con ruta al norte una vez al mes y otra de 5 toneladas en línea casi toda la semana: tenía unidades rodando, pero letras, dependencia del conductor y cero tranquilidad. El quiebre fue dejar de calcular «en la cabeza» y empezar a revisar tres cosas en cada viaje: ventas reales, costos fijos y variables, y flujo de caja.</p>
-              <p>Mi primer contrato grande llegó por recomendación de un colega de la universidad, y hoy opero 10 unidades frigoríficas con contratos de más de 8 años con <strong>empresas lideres en el sector alimentos.</strong></p>
+              <p>Mi primer contrato grande llegó por recomendación de un colega de la universidad, y hoy opero 10 unidades frigoríficas con contratos de más de 8 años con <strong>empresas líderes en el sector alimentos.</strong></p>
               <p>No arranqué con flota nueva ni espalda gigante. Por eso te lo digo sin rodeos: <strong>antes de comprar otro camión, revisa tu flujo de caja y proyéctalo.</strong></p>
               <div className="historia-cta"><Boton /></div>
             </div>
@@ -255,7 +255,7 @@ export default function Pagina() {
             <h2>Antes de firmar la cuota de otro camión, mira qué te está dejando el que ya tienes.</h2>
             <p className="terminal-contexto">Un camión sin margen claro no se arregla sumando otra deuda; primero se mide lo que ya rueda.</p>
             <div className="terminal-cta">
-              <Boton micro="Diagnóstico con lectura previa · Pago único S/ 300 · Sin descuentos">Quiero mi diagnóstico</Boton>
+              <Boton micro="Diagnóstico 1 a 1 · Pago único S/ 300 · Sin descuentos">Quiero mi diagnóstico</Boton>
             </div>
           </div>
         </section>

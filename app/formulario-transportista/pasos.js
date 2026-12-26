@@ -51,11 +51,11 @@ function Servicio({ d, set, err }) {
   );
 }
 
-export function Palabras({ d, set, err }) {
+export function Palabras({ d, set, err, pregunta = '¿Qué es lo que más te preocupa de tu operación hoy?' }) {
   const p = d.palabras;
   return (
     <>
-      <Area req maxLength={1000} ruta="palabras.g1" valor={p.g1} set={set} err={err} label="¿Qué es lo que más te preocupa de tu operación hoy?" ayuda="Escríbelo como se lo dirías a un colega." />
+      <Area req maxLength={1000} ruta="palabras.g1" valor={p.g1} set={set} err={err} label={pregunta} ayuda="Escríbelo como se lo dirías a un colega." />
       {/* Campo trampa: las personas no lo ven; los robots sí lo llenan */}
       <div className="fm-trampa" aria-hidden="true">
         <label>No llenes este campo <input type="text" tabIndex={-1} autoComplete="off" value={d.web} onChange={(e) => set('web', e.target.value)} /></label>
