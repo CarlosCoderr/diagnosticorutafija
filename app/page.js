@@ -43,7 +43,7 @@ const etapas = [
 
 const preguntas = [
   ['No tengo tiempo, paro en la calle todo el día.', 'El formulario toma unos 5 minutos y el diagnóstico dura 1 hora por Meet. Está armado para no quitarte semanas de ruta ni pedirte carpetas eternas.'],
-  ['Las empresas grandes solo trabajan con argolla.', 'Mi primer contrato grande también llegó por recomendación; lo que define si entras cuando se abre una puerta es tener números claros, cotización formal y operación ordenada.'],
+  ['Las empresas grandes solo trabajan con argolla.', 'Trabajamos con empresas líderes como RANSA, Emergent Cold y San Fernando. Lo que define si entras cuando se abre una puerta es tener números claros, cotización formal y operación ordenada.'],
   ['Quiero meter otro camión, ¿no me conviene más?', 'Justo en el diagnóstico proyectamos tu flujo de caja antes de sumar otra cuota mensual, para que no conviertas una expansión en un hueco de liquidez.'],
   ['Estoy en provincia, ¿esto me sirve?', 'El cálculo de costos, margen y tarifa mínima aplica igual; lo que no puedo garantizar —porque no está validado en todos los casos— es la demanda corporativa de tu plaza.'],
   ['No tengo mis cuentas ordenadas ni sé un dato.', 'No pasa nada: pon «No sé» en el formulario y lo aterrizamos en la sesión. Venir desordenado es justamente el motivo del diagnóstico.'],
@@ -51,13 +51,23 @@ const preguntas = [
 ];
 
 const dolores = [
-  'Gestionas la ruta, pagas combustible y gastos… pero al cierre del mes no ves el dinero.',
-  'Te piden tarifa y respondes con lo que cobra el vecino para no perder el flete.',
-  'No puedes parar la unidad ni un día porque la cuota vence igual.',
-  'Falta el chofer a última hora y se te cae la operación entera.',
-  'Solo te dedicas a apagar incendios y no planificas los mantenimientos.',
-  'Ves a las empresas grandes y sientes que ahí solo entran los de siempre.',
+  'Tu camión trabaja todo el mes, pero no sabes cuánto dinero realmente te deja.',
+  'Cotizas un flete según lo que cobra la competencia, sin conocer tu costo real.',
+  'Facturas miles de soles, pero las cuentas bancarias vacías.',
+  'No puedes detener tu unidad porque las cuotas del banco no perdonan.',
+  'Si tu conductor falta, pueden cancelarte la ruta.',
+  'Reparas tu camión cuando falla, en lugar de planificar su mantenimiento.',
+  'Quieres trabajar con grandes empresas, pero no sabes cómo llegar a ellas.',
+  'Quieres comprar otro camión, pero no sabes si crecer significa ganar más o endeudarte más.',
+  'Trabajas todos los días y no tienes descanso.',
 ];
+
+const cifras = [
+  ['+10', 'Unidades de transporte'],
+  ['+40', <>Trabajadores<br />en estiba</>],
+  ['+12', 'Años de trayectoria empresarial'],
+];
+
 
 const pila = [
   ['No sé cuánto gano', 'Hoja de rentabilidad', 'Utilidad real y margen por servicio, llena con tus números.'],
@@ -94,7 +104,7 @@ export default function Pagina() {
 
           <section className="paradero ancho familiar">
             <div className="familiar-texto">
-              <h2>¿Te suena familiar?</h2>
+              <h2>¿Tienes un camión o estás construyendo una empresa de transporte?</h2>
               <ul className="dolores">
                 {dolores.map((d) => <li key={d}>{d}</li>)}
               </ul>
@@ -106,15 +116,15 @@ export default function Pagina() {
           <section className="mito-split">
             <div className="mito-blanca">
               <div className="mito-in">
-                <h2>El mito que te está costando dinero</h2>
-                <p className="mitos"><s>«Compra otro camión.»</s> <s>«Baja la tarifa y agarra más servicios.»</s></p>
-                <p>Bajar el precio sin saber tu costo real no te da más trabajo: te hace trabajar más caro para perder más. Y meter otro camión sin contrato no es crecer: es sumar otra cuota mensual rogando que haya carga.</p>
+                <h2>Facturar más no siempre significa ganar más.</h2>
+                <p>Puedes tener tu camión trabajando todos los días, conseguir nuevos clientes e incluso aumentar tu flota, sin que eso mejore tu rentabilidad.</p>
+                <p>La diferencia está en conocer tus costos, controlar tu operación y tomar decisiones basadas en números.</p>
               </div>
             </div>
             <div className="mito-azul">
               <div className="mito-in">
-                <p className="golpe">El problema no son los camiones que te faltan. Es la frecuencia de fletes y el control de la operación.</p>
-                <p>Un camión sin contrato es un gasto con ruedas.</p>
+                <p className="golpe">No se trata de cuántos camiones tienes, sino de cuánto valor genera cada uno.</p>
+                <p>Antes de crecer, aprende a medir la rentabilidad de tu negocio.</p>
                 <div className="mito-cta"><Boton /></div>
               </div>
             </div>
@@ -122,13 +132,23 @@ export default function Pagina() {
 
           <section className="paradero ancho historia">
             <div className="historia-texto">
-            <h2>Yo también tuve camiones y no veía un sol</h2>
-              <p>Soy Miguel Chinchay. En 2014 empecé con una unidad antigua con ruta al norte una vez al mes y otra de 5 toneladas en línea casi toda la semana: tenía unidades rodando, pero letras, dependencia del conductor y cero tranquilidad. El quiebre fue dejar de calcular «en la cabeza» y empezar a revisar tres cosas en cada viaje: ventas reales, costos fijos y variables, y flujo de caja.</p>
-              <p>Mi primer contrato grande llegó por recomendación de un colega de la universidad, y hoy opero 10 unidades frigoríficas con contratos de más de 8 años con <strong>empresas líderes en el sector alimentos.</strong></p>
-              <p>No arranqué con flota nueva ni espalda gigante. Por eso te lo digo sin rodeos: <strong>antes de comprar otro camión, revisa tu flujo de caja y proyéctalo.</strong></p>
+            <h2>No te hablo desde la teoría. Te hablo desde la experiencia.</h2>
+              <p>Soy Miguel Chinchay, ingeniero industrial, fundador de FALCON Logística y Servicios y especialista en logística de cadena de frío.</p>
+              <p>En 2014 empecé con camiones usados, buscando mis propios clientes. Cometí errores, perdí contratos y pagué grandes multas. Así entendí que un camión no basta para construir una empresa rentable.</p>
+              <p>Aprendí a gestionar costos, controlar el flujo de caja y negociar con grandes clientes como RANSA, Emergent Cold y San Fernando. Estamos homologados como proveedores de servicios generales de Tottus. Eso es lo que reviso contigo en el diagnóstico.</p>
+              <p>Mi propósito es que no cometas mis errores: <strong>antes de comprar otro camión, revisa tu flujo de caja y proyéctalo.</strong></p>
+              <p>Tener un camión puede ser el comienzo; aprender a construir una empresa puede cambiar tu futuro.</p>
               <div className="historia-cta"><Boton /></div>
             </div>
-            <img loading="lazy" decoding="async" className="historia-foto" src="/base-operativa.svg" alt="Base operativa con camiones frigoríficos en el andén" width="800" height="1000" />
+            <div className="historia-lado">
+            {/* TODO: FOTO PROVISIONAL de otra persona. Reemplazar por la foto real de Miguel Chinchay (public/especialista-provisional.webp) ANTES de publicar. */}
+            <img loading="lazy" decoding="async" className="historia-foto" src="/especialista-provisional.webp" alt="Foto provisional del especialista" width="880" height="1024" />
+            <div className="cifras">
+                <dl className="cifras-grid">
+                  {cifras.map(([n, t]) => <div key={n}><dt>{n}</dt><dd>{t}</dd></div>)}
+                </dl>
+              </div>
+            </div>
           </section>
 
           <section className="paradero">

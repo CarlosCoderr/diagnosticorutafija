@@ -451,3 +451,46 @@ details p { padding-bottom: 1.25rem; }
 @media (max-width: 800px) {
   .familiar-foto, .historia-foto, .asi-foto { order: -1; }
 }
+
+/* Indicadores de la historia */
+.cifras { margin-top: 1.5rem; padding: 1.25rem; background: #fff; border: 1px solid #dde4ea; border-radius: 14px; }
+.cifras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; margin: 0 0 1.1rem; }
+.cifras-grid dt { font: 700 clamp(1.5rem, 3vw, 2rem)/1.1 var(--titulo); color: var(--naranja); }
+.cifras-grid dd { margin: .2rem 0 0; font-weight: 600; color: var(--noche); }
+.cifras-titulo { text-align: center; font-weight: 600; color: var(--noche); margin: 0 0 .75rem; padding-top: 1rem; border-top: 1px solid #dde4ea; }
+.marcas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; }
+.marcas li { text-align: center; font-weight: 700; color: var(--noche); padding: .7rem .5rem; border: 1px solid #dde4ea; border-radius: 10px; }
+.cifras-nota { font-size: .85rem; margin: .75rem 0 0; color: var(--acero); }
+
+.historia { align-items: start; }
+.historia-lado .cifras { margin-top: 1rem; }
+.historia-lado .historia-foto { aspect-ratio: 16/10; }
+.cifras-grid { margin-bottom: 0; }
+.cifras-grid { grid-template-columns: repeat(3, 1fr); text-align: center; gap: 1rem .75rem; }
+.cifras-grid dd { font-size: .9rem; line-height: 1.3; }
+.historia-lado .historia-foto { aspect-ratio: auto; max-height: 460px; object-fit: contain; object-position: bottom; background: linear-gradient(#dfe7ee, #c5d1db); }
+.historia-lado .historia-foto { max-height: none; aspect-ratio: 4/5; object-fit: contain; }
+
+/* Cifras: franja azul noche pegada a la foto */
+.historia-lado .historia-foto { border-radius: 18px 18px 0 0; }
+.historia-lado .cifras { margin-top: 0; padding: 1.4rem 1rem; background: var(--noche); border: 0; border-radius: 0 0 18px 18px; }
+.historia-lado .cifras-grid { grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; }
+.historia-lado .cifras-grid > div { padding: .25rem .5rem; text-align: center; }
+.historia-lado .cifras-grid > div + div { border-left: 1px solid rgba(255,255,255,.18); }
+.historia-lado .cifras-grid dt { font: 700 clamp(1.9rem, 3.6vw, 2.7rem)/1 var(--titulo); color: var(--naranja); }
+.historia-lado .cifras-grid dd { margin: .45rem 0 0; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; color: #dbe6ee; }
+
+/* Responsive: historia + cifras en celular */
+@media (max-width: 800px) {
+  .historia { grid-template-columns: minmax(0, 1fr); }
+  .historia-lado .cifras { padding: 1.1rem .5rem; }
+  .historia-lado .cifras-grid > div { padding: .25rem .3rem; min-width: 0; }
+  .historia-lado .cifras-grid dt { font-size: 1.9rem; }
+  .historia-lado .cifras-grid dd { font-size: .64rem; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .historia-lado .historia-foto { aspect-ratio: 4/4.2; }
+}
+@media (max-width: 800px) {
+  .porque, .familiar, .asi { grid-template-columns: minmax(0, 1fr); }
+  .porque-texto, .semaforo { min-width: 0; }
+  .porque h2 { overflow-wrap: anywhere; }
+}
